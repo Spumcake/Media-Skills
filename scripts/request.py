@@ -3,6 +3,13 @@
 See docs/projects.md.
 
 Usage:
+  request.py ask <model> "<prompt>" [file ...] [--to <folder>] [--effort low|medium|high]
+                                      a plain prompt, with no project: sends it to the OpenRouter model straight away,
+                                      each file attached (text as text, pictures as images), with the reasoning effort
+                                      asked (high unless said); prints the model, who answered (the reply's model, the
+                                      provider, the generation id, the tokens with reasoning), the effort, the prompt as
+                                      sent, the attachments, the cost, and the reply, and keeps them in one file,
+                                      <time>-ask.md, in this folder or --to. No spec, plan, or report
   request.py init [<folder>] [--json]  start a project in the folder, the current one when none is named: every folder
                                       docs/projects.md names, agent/index.md, and pipeline 001; git init when the folder
                                       is in no repository. It refuses a folder that holds a project or is inside one
@@ -66,7 +73,7 @@ Every image or video a request files carries its record inside it (request.py re
 sha256 of the file as the endpoint returned it and as filed. Names use local time.
 The agent writes the spec; everything else in the report comes from what this script sent and received.
 """
-import sys, os, re, json, base64, hashlib, html, shutil, subprocess, urllib.request, mimetypes, wave, datetime, struct, zlib, tempfile, contextlib, io
+import sys, os, re, json, base64, hashlib, html, shutil, subprocess, urllib.request, urllib.error, mimetypes, wave, datetime, struct, zlib, tempfile, contextlib, io
 
 MEDIA_IMAGE = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 MEDIA_AUDIO = (".wav", ".mp3", ".flac", ".aif", ".aiff")
@@ -590,6 +597,53 @@ def _billed(usage):
 
 
 OPENROUTER = "https://openrouter.ai/api/v1/"
+
+
+def ask(model, prompt, files=(), to=None, key_file=None, effort=None):
+    """A plain prompt, with no project: send it to an OpenRouter model straight away, with each file attached as
+    language_model attaches a reference and the reasoning effort asked (high unless said), keep one Markdown file of it
+    in the current folder or `to`, with who answered, and print it."""
+    effort = effort or "high"
+    if effort not in ("low", "medium", "high"): sys.exit("--effort is low, medium, or high, not " + effort)
+    for f in files:
+        if not os.path.isfile(f): sys.exit("no such file: " + f)
+    content = [{"type": "text", "text": prompt}]
+    for f in files:
+        mime = mimetypes.guess_type(f)[0] or ""
+        if mime.startswith("image/"):
+            content.append({"type": "image_url", "image_url": {"url": "data:%s;base64,%s" % (mime, base64.b64encode(open(f, "rb").read()).decode())}})
+        else:
+            content.append({"type": "text", "text": "%s:\n%s" % (os.path.basename(f), open(f, errors="replace").read())})
+    body = {"model": model, "messages": [{"role": "user", "content": content}], "usage": {"include": True},
+            "reasoning": {"effort": effort}}
+    k = key("openrouter", "OPENROUTER_API_KEY", r"sk-or-[A-Za-z0-9_\-]+", key_file)
+    req = urllib.request.Request(OPENROUTER + "chat/completions", json.dumps(body).encode(),
+                                 {"Authorization": "Bearer " + k, "Content-Type": "application/json"})
+    try:
+        d = json.loads(urllib.request.urlopen(req, timeout=600).read())
+    except urllib.error.HTTPError as e:
+        sys.exit("OpenRouter refused it (HTTP %d): %s" % (e.code, e.read().decode(errors="replace").strip()))
+    msg = ((d.get("choices") or [{}])[0].get("message") or {}).get("content")
+    reply = msg if isinstance(msg, str) else "\n".join(c.get("text", "") for c in msg or [] if isinstance(c, dict))
+    cost = _billed(d.get("usage"))
+    names = [os.path.basename(f) for f in files]
+    u = d.get("usage") or {}
+    said = lambda v: "not returned" if v in (None, "") else str(v)
+    who = [("Answered by", said(d.get("model"))), ("Provider", said(d.get("provider"))), ("Generation", said(d.get("id"))),
+           ("Effort sent", effort),
+           ("Tokens", "%s in, %s out, of which %s reasoning" % (said(u.get("prompt_tokens")), said(u.get("completion_tokens")),
+                                                             said((u.get("completion_tokens_details") or {}).get("reasoning_tokens"))))]
+    folder = os.path.abspath(to or ".")
+    os.makedirs(folder, exist_ok=True)
+    base = path = os.path.join(folder, stamp() + "-ask.md"); n = 2
+    while os.path.exists(path): path, n = base[:-3] + "-%d.md" % n, n + 1   # a second ask in the same minute
+    with open(path, "w") as fh:   # the paid reply is on disk before anything is printed
+        fh.write("# Ask\n\n- Model: %s\n%s\n- Attachments: %s\n- Cost: %s\n\n## Prompt\n\n%s\n\n## Reply\n\n%s\n"
+                 % (model, "\n".join("- %s: %s" % w for w in who), ", ".join(names) or "none", cost, prompt, reply))
+    print("Model: " + model)
+    for w in who: print("%s: %s" % w)
+    print("Prompt:\n" + prompt); print("Attachments: " + (", ".join(names) or "none"))
+    print("Cost: " + cost); print("Reply:\n" + reply); print("Kept in " + os.path.relpath(path))
 
 
 def openrouter_image(spec, root, tmp, key_file):
@@ -1288,7 +1342,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     o, rest = opts(sys.argv[2:])
     if o.get("setup"): _setup["path"] = o["setup"]
-    if cmd == "init": init(rest[0] if rest else None, o.get("json", False))
+    if cmd == "ask":   # a plain prompt, with no project
+        if len(rest) < 2: sys.exit('usage: request.py ask <model> "<prompt>" [file ...] [--to <folder>] [--effort low|medium|high]')
+        ask(rest[0], rest[1], rest[2:], o.get("to"), o.get("key_file"), o.get("effort"))
+    elif cmd == "init": init(rest[0] if rest else None, o.get("json", False))
     elif cmd == "run": run(rest[0], o.get("stand_in", False), o.get("key_file"), o.get("expect"))
     elif cmd == "plan": plan_cmd(rest[0], "json" in o)
     elif cmd == "version":

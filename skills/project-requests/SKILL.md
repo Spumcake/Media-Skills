@@ -34,6 +34,10 @@ Split the user's message into requests. One message can hold several: "make the 
 
 Order the requests so each runs after everything it needs. Show the user the plan: each request's name, skill, endpoint, and what it needs, with the number of paid calls and their estimated cost. Nothing that costs money runs before the user's yes to that plan.
 
+## A plain prompt
+
+When the user only wants to send something to a model and read its answer, with no project, such as a list of titles, use `request.py ask <model> "<prompt>" [file …] [--to <folder>] [--effort low|medium|high]`, as the user set on 2026-11-21. It sends straight away to the OpenRouter model named, with each file attached, text as text and pictures as images, and asks the model to reason at the effort given, high unless said. It prints the model, who answered (the reply's own model, the provider OpenRouter routed it to, the generation's id, and the tokens, with those spent reasoning), the effort, the prompt as sent, the attachments, the cost, and the reply, and keeps them in one file, `<time>-ask.md`, in the current folder or `--to`. It has no spec, plan, or report, so nothing a project's later step builds on is made with it.
+
 ## 3. Run each request
 
 For each request, in order:
@@ -45,7 +49,9 @@ For each request, in order:
 5. **Review it.** For an image, a clip, or a sound, run `review-continuity` on it as its own request, against the canon the request read.
 6. **Tell the user** what `request.py tell <id>` prints, word for word, then the review's findings. `request.py run` prints it at the end of every request; it goes into the reply every time, for every request, whether or not the user asks. Add nothing to it and leave nothing out: it is the endpoint, the references in order, the canon read, the prompt as sent, the outputs, the cost, and the report's path.
 
-**One change at a time.** When a request is made again to fix something, change one thing: one reference, one setting, or one part of the prompt. Two changes at once leave no way to tell which did what.
+**One change at a time.** When a request is made again to fix something, change one thing: one reference, one setting, or one part of the prompt. Two changes at once leave no way to tell which did what. When the endpoint takes a seed, send the same explicit seed in every request being compared, or a new random seed is a second change.
+
+**The user's words are the prompt.** When the user gives the words to send, send exactly those, with their material attached. When they gave none, send the shortest neutral instruction. Why the request is made goes in the spec's asked and why, never into the prompt.
 
 ## 4. The user's approval
 

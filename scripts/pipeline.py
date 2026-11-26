@@ -545,10 +545,23 @@ def rerun(root, n, fact=None, artifact=None, stand=False, plan_only=False, as_js
     kind = spec["endpoint"].get("kind")
     db = load(root, n)
     art, skill = db.execute("SELECT artifact, skill FROM step WHERE chain=? AND name=?", (chain, step)).fetchone()
+    if stand and not spec.get("stand_in_ext") and not spec["endpoint"].get("returns") and art:
+        cur = db.execute("SELECT file FROM artifact WHERE id=?", (art,)).fetchone()   # a stand-in of the kind the step makes,
+        if cur and cur[0] and os.path.splitext(cur[0])[1]: spec["stand_in_ext"] = os.path.splitext(cur[0])[1].lower()   # as its artifact is
     if kind in ("script", "agent"):
         if not stand and (kind == "agent" or not spec.get("scripts")):
             sys.exit("%s is the agent's own work, not a request: make it again with %s, then publish it" % (step, skill))
         refs = [r["file"] for r in spec.get("references", []) if r.get("file")]
+        if spec.get("scripts"):   # and every project file the command names, such as a composite's JSON, but its outputs
+            import shlex
+            try: words = shlex.split(spec["scripts"][0]["command"])
+            except ValueError: words = []
+            outs = {os.path.normpath(x) for x in spec.get("outputs", [])}
+            for w in words:
+                rel = os.path.normpath(w) if not os.path.isabs(w) else os.path.relpath(w, root)
+                if (not rel.startswith("..") and rel not in outs and rel not in refs and not rel.startswith(".build")
+                        and os.path.isfile(os.path.join(root, rel))):
+                    refs.append(rel)
         if stand:
             tmp = os.path.join(root, ".stand-in"); os.makedirs(tmp, exist_ok=True)
             try:
