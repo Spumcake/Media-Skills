@@ -1,0 +1,590 @@
+{
+ "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seed-audio-1.0",
+ "documentation": "https://fal.ai/models/bytedance/seed-audio-1.0/api",
+ "read": "2026-12-05",
+ "note": "fal's published OpenAPI schema for this endpoint, unchanged under openapi; read from fal's public documentation, which sends no request and spends nothing.",
+ "openapi": {
+  "openapi": "3.1.0",
+  "info": {
+   "title": "Queue OpenAPI for bytedance/seed-audio-1.0",
+   "version": "1.0.0",
+   "description": "The OpenAPI schema for the bytedance/seed-audio-1.0 queue.",
+   "x-fal-metadata": {
+    "endpointId": "bytedance/seed-audio-1.0",
+    "category": "text-to-audio",
+    "thumbnailUrl": "https://v3b.fal.media/files/b/0a9fb613/LcZVbUHHvdKBUIFSlv9Yx.jpg",
+    "playgroundUrl": "https://fal.ai/models/bytedance/seed-audio-1.0",
+    "documentationUrl": "https://fal.ai/models/bytedance/seed-audio-1.0/api",
+    "about": "Generate"
+   }
+  },
+  "components": {
+   "securitySchemes": {
+    "apiKeyAuth": {
+     "type": "apiKey",
+     "in": "header",
+     "name": "Authorization",
+     "description": "Fal Key"
+    }
+   },
+   "schemas": {
+    "QueueStatus": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "IN_QUEUE",
+        "IN_PROGRESS",
+        "COMPLETED"
+       ]
+      },
+      "request_id": {
+       "type": "string",
+       "description": "The request id."
+      },
+      "response_url": {
+       "type": "string",
+       "description": "The response url."
+      },
+      "status_url": {
+       "type": "string",
+       "description": "The status url."
+      },
+      "cancel_url": {
+       "type": "string",
+       "description": "The cancel url."
+      },
+      "logs": {
+       "type": "object",
+       "description": "The logs.",
+       "additionalProperties": true
+      },
+      "metrics": {
+       "type": "object",
+       "description": "The metrics.",
+       "additionalProperties": true
+      },
+      "queue_position": {
+       "type": "integer",
+       "description": "The queue position."
+      }
+     },
+     "required": [
+      "status",
+      "request_id"
+     ]
+    },
+    "SeedAudio10Input": {
+     "properties": {
+      "voice": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "stokie_en",
+        "vivi_mixed_en_zh_ja_es_id",
+        "mindy_en_es_id_pt_zh",
+        "kian_en_zh",
+        "cedric_en_zh",
+        "sophie_en_zh",
+        "jean_en_zh",
+        "magnus_en_zh",
+        "mabel_en_zh",
+        "nadia_en_zh",
+        "opal_en_zh",
+        "pearl_en_zh",
+        "quentin_en_zh",
+        "corinne_mixed_en_zh",
+        "esther_mixed_en_zh",
+        "lyla_mixed_en_zh",
+        "tracy_es_zh",
+        "sandy_es_mixed_en_zh",
+        "felix_zh",
+        "celeste_zh",
+        "monkey_king_zh",
+        null
+       ],
+       "title": "Voice",
+       "description": "Voice to use for synthesis: either a preset voice name or a cloned voice id."
+      },
+      "speed": {
+       "default": 1,
+       "type": "number",
+       "minimum": 0.5,
+       "title": "Speed",
+       "description": "Speech speed. 1.0 is normal speed, 0.5 is half speed, 2.0 is double speed.",
+       "maximum": 2
+      },
+      "sample_rate": {
+       "default": 24000,
+       "type": "integer",
+       "enum": [
+        8000,
+        16000,
+        24000,
+        32000,
+        44100,
+        48000
+       ],
+       "description": "Sample rate of the output audio in Hz.",
+       "title": "Sample Rate"
+      },
+      "output_format": {
+       "default": "mp3",
+       "type": "string",
+       "enum": [
+        "wav",
+        "mp3",
+        "pcm",
+        "ogg_opus"
+       ],
+       "description": "Output audio format.",
+       "title": "Output Format"
+      },
+      "enable_safety_checker": {
+       "default": true,
+       "type": "boolean",
+       "description": "Authorized callers may set false to request relaxed screening.",
+       "title": "Enable Safety Checker"
+      },
+      "audio_urls": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Up to 3 reference audio URLs, referenced in prompt as @Audio1, @Audio2, @Audio3. Each clip: up to 30s, 10MB, wav/mp3/pcm/ogg_opus.",
+       "maxItems": 3,
+       "title": "Audio URLs"
+      },
+      "pitch": {
+       "default": 0,
+       "type": "integer",
+       "minimum": -12,
+       "title": "Pitch",
+       "description": "Voice pitch shift in semitones. 0 is normal pitch, -12 lowers by one octave, 12 raises by one octave.",
+       "maximum": 12
+      },
+      "prompt": {
+       "maxLength": 2048,
+       "type": "string",
+       "examples": [
+        "Here's a quick look at your day: you've got three meetings, one lunch, and just enough time in between to grab a coffee and relax."
+       ],
+       "title": "Prompt",
+       "description": "Prompt or text to synthesize. Reference audio inputs by order with @Audio1, @Audio2, @Audio3."
+      },
+      "multilingual": {
+       "default": false,
+       "type": "boolean",
+       "description": "Use the multilingual model variant, which handles non-English and mixed-language prompts better.",
+       "title": "Multilingual"
+      },
+      "volume": {
+       "default": 1,
+       "type": "number",
+       "minimum": 0.5,
+       "title": "Volume",
+       "description": "Volume. 1.0 is normal volume, 0.5 is half, 2.0 is double.",
+       "maximum": 2
+      },
+      "image_url": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "A single reference image URL (jpeg/png/webp, up to 10MB). Cannot be combined with audio references.",
+       "title": "Image URL"
+      }
+     },
+     "type": "object",
+     "title": "SeedAudioInput",
+     "x-fal-order-properties": [
+      "prompt",
+      "voice",
+      "audio_urls",
+      "image_url",
+      "output_format",
+      "sample_rate",
+      "speed",
+      "volume",
+      "pitch",
+      "multilingual",
+      "enable_safety_checker"
+     ],
+     "required": [
+      "prompt"
+     ]
+    },
+    "SeedAudio10Output": {
+     "properties": {
+      "audio": {
+       "$ref": "#/components/schemas/AudioFile",
+       "examples": [
+        {
+         "url": "https://v3b.fal.media/files/b/0aa97081/TYxWX8Yp1jjq9qObOdSRn_speech.mp3"
+        }
+       ],
+       "description": "The generated audio file."
+      }
+     },
+     "type": "object",
+     "title": "SeedAudioOutput",
+     "x-fal-order-properties": [
+      "audio"
+     ],
+     "required": [
+      "audio"
+     ]
+    },
+    "AudioFile": {
+     "properties": {
+      "sample_rate": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "The sample rate of the audio",
+       "title": "Sample Rate"
+      },
+      "channels": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "The number of channels in the audio",
+       "title": "Channels"
+      },
+      "file_name": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "z9RV14K95DvU.png"
+       ],
+       "title": "File Name",
+       "description": "The name of the file. It will be auto-generated if not provided."
+      },
+      "bitrate": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "The bitrate of the audio (e.g., '192k' or 192000)",
+       "title": "Bitrate"
+      },
+      "duration": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "The duration of the audio",
+       "title": "Duration"
+      },
+      "url": {
+       "type": "string",
+       "description": "The URL where the file can be downloaded from.",
+       "title": "Url"
+      },
+      "content_type": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "image/png"
+       ],
+       "title": "Content Type",
+       "description": "The mime type of the file."
+      },
+      "file_size": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        4404019
+       ],
+       "title": "File Size",
+       "description": "The size of the file in bytes."
+      }
+     },
+     "type": "object",
+     "title": "AudioFile",
+     "x-fal-order-properties": [
+      "url",
+      "content_type",
+      "file_name",
+      "file_size",
+      "duration",
+      "channels",
+      "sample_rate",
+      "bitrate"
+     ],
+     "required": [
+      "url"
+     ]
+    }
+   }
+  },
+  "paths": {
+   "/bytedance/seed-audio-1.0/requests/{request_id}/status": {
+    "get": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      },
+      {
+       "name": "logs",
+       "in": "query",
+       "required": false,
+       "schema": {
+        "type": "number",
+        "description": "Whether to include logs (`1`) in the response or not (`0`)."
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "The request status.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/QueueStatus"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/bytedance/seed-audio-1.0/requests/{request_id}/cancel": {
+    "put": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "The request was in the queue. fal removed it from the queue.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "OK"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "OK"
+         }
+        }
+       }
+      },
+      "202": {
+       "description": "The request is in progress. fal sent a cancellation signal to the runner.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "CANCELLATION_REQUESTED"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "CANCELLATION_REQUESTED"
+         }
+        }
+       }
+      },
+      "400": {
+       "description": "The request is already complete.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "ALREADY_COMPLETED"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "ALREADY_COMPLETED"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "The request was not found, or you do not have access to it.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "NOT_FOUND"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "NOT_FOUND"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/bytedance/seed-audio-1.0": {
+    "post": {
+     "requestBody": {
+      "required": true,
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeedAudio10Input"
+        }
+       }
+      }
+     },
+     "responses": {
+      "200": {
+       "description": "The request status.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/QueueStatus"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/bytedance/seed-audio-1.0/requests/{request_id}": {
+    "get": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "Result of the request.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/SeedAudio10Output"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "servers": [
+   {
+    "url": "https://queue.fal.run"
+   }
+  ],
+  "security": [
+   {
+    "apiKeyAuth": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,714 @@
+{
+ "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/ace-step-1.5",
+ "documentation": "https://fal.ai/models/fal-ai/ace-step-1.5/api",
+ "read": "2026-12-05",
+ "note": "fal's published OpenAPI schema for this endpoint, unchanged under openapi; read from fal's public documentation, which sends no request and spends nothing.",
+ "openapi": {
+  "openapi": "3.1.0",
+  "info": {
+   "title": "Queue OpenAPI for fal-ai/ace-step-1.5",
+   "version": "1.0.0",
+   "description": "The OpenAPI schema for the fal-ai/ace-step-1.5 queue.",
+   "x-fal-metadata": {
+    "endpointId": "fal-ai/ace-step-1.5",
+    "category": "text-to-audio",
+    "thumbnailUrl": "https://v3b.fal.media/files/b/0a8cf583/EqFikEmzMsKR_MeJ8EW9D_4e11bcb78d8c4a89b43e4dd91d4b165d.jpg",
+    "playgroundUrl": "https://fal.ai/models/fal-ai/ace-step-1.5",
+    "documentationUrl": "https://fal.ai/models/fal-ai/ace-step-1.5/api",
+    "about": "Generate music from text description and lyrics."
+   }
+  },
+  "components": {
+   "securitySchemes": {
+    "apiKeyAuth": {
+     "type": "apiKey",
+     "in": "header",
+     "name": "Authorization",
+     "description": "Fal Key"
+    }
+   },
+   "schemas": {
+    "QueueStatus": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "IN_QUEUE",
+        "IN_PROGRESS",
+        "COMPLETED"
+       ]
+      },
+      "request_id": {
+       "type": "string",
+       "description": "The request id."
+      },
+      "response_url": {
+       "type": "string",
+       "description": "The response url."
+      },
+      "status_url": {
+       "type": "string",
+       "description": "The status url."
+      },
+      "cancel_url": {
+       "type": "string",
+       "description": "The cancel url."
+      },
+      "logs": {
+       "type": "object",
+       "description": "The logs.",
+       "additionalProperties": true
+      },
+      "metrics": {
+       "type": "object",
+       "description": "The metrics.",
+       "additionalProperties": true
+      },
+      "queue_position": {
+       "type": "integer",
+       "description": "The queue position."
+      }
+     },
+     "required": [
+      "status",
+      "request_id"
+     ]
+    },
+    "AceStep15Input": {
+     "type": "object",
+     "x-fal-order-properties": [
+      "prompt",
+      "lyrics",
+      "duration",
+      "thinking",
+      "enable_safety_checker",
+      "bpm",
+      "key_scale",
+      "time_signature",
+      "vocal_language",
+      "num_inference_steps",
+      "guidance_scale",
+      "shift",
+      "seed",
+      "num_outputs",
+      "infer_method",
+      "lm_temperature",
+      "lm_cfg_scale",
+      "lm_negative_prompt",
+      "use_constrained_decoding"
+     ],
+     "title": "AceStepV15Input",
+     "properties": {
+      "num_inference_steps": {
+       "minimum": 1,
+       "type": "integer",
+       "title": "Num Inference Steps",
+       "default": 8,
+       "maximum": 100,
+       "description": "The number of inference steps to perform. Turbo: 8 recommended. Base: 32-64 recommended."
+      },
+      "duration": {
+       "minimum": 10,
+       "type": "number",
+       "default": 30,
+       "title": "Duration",
+       "maximum": 600,
+       "examples": [
+        30,
+        60,
+        120
+       ],
+       "description": "Duration of the generated audio in seconds."
+      },
+      "prompt": {
+       "type": "string",
+       "title": "Prompt",
+       "default": "",
+       "examples": [
+        "A melancholic Latin trap track built on a foundation of deep 808 sub-bass and crisp, rolling hi-hats from a drum machine. A somber synth pad provides an atmospheric backdrop for the emotional male lead vocal, which is treated with noticeable auto-tune and spacious reverb."
+       ],
+       "description": "Music description/caption (style, instruments, mood). Max 512 characters."
+      },
+      "lm_negative_prompt": {
+       "type": "string",
+       "title": "Lm Negative Prompt",
+       "default": "NO USER INPUT",
+       "description": "Negative prompt for LM guidance. Helps avoid unwanted characteristics."
+      },
+      "lyrics": {
+       "type": "string",
+       "title": "Lyrics",
+       "default": "",
+       "examples": [
+        "[Intro]\nYeah\nMe dicen ven, pero yo ya no quiero na'\n\n[Verse 1]\nNo hay más pa' ti ni de mami, ahora ves\nNo vengas con drama, lo sabes\n\n[Chorus]\nMe dicen ven, pero yo ya no quiero na'\nTe cansaste de estar pa' mí, ya no hay marcha atrás"
+       ],
+       "description": "Lyrics text with optional structure tags like [Verse], [Chorus]. Use '[Instrumental]' for instrumental music. Max 4096 characters."
+      },
+      "bpm": {
+       "title": "Bpm",
+       "anyOf": [
+        {
+         "minimum": 30,
+         "type": "integer",
+         "maximum": 300
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        92,
+        120,
+        140
+       ],
+       "description": "Beats per minute. If not specified, will be auto-detected."
+      },
+      "thinking": {
+       "type": "boolean",
+       "title": "Thinking",
+       "default": true,
+       "description": "Use 5Hz LM to generate audio codes for enhanced quality via Chain-of-Thought reasoning. Set to False for faster DiT-only generation."
+      },
+      "key_scale": {
+       "type": "string",
+       "title": "Key Scale",
+       "default": "",
+       "description": "Musical key (e.g., 'C Major', 'Am'). If not specified, will be auto-detected."
+      },
+      "lm_cfg_scale": {
+       "minimum": 1,
+       "type": "number",
+       "title": "Lm Cfg Scale",
+       "default": 1,
+       "maximum": 10,
+       "description": "LM classifier-free guidance scale. WARNING: Values >1.0 trigger slow step-by-step CFG generation (~10x slower). Keep at 1.0 for fast inference."
+      },
+      "use_constrained_decoding": {
+       "type": "boolean",
+       "title": "Use Constrained Decoding",
+       "default": true,
+       "description": "Enable constrained decoding for structured LM output (more reliable metadata parsing)."
+      },
+      "shift": {
+       "minimum": 1,
+       "type": "number",
+       "title": "Shift",
+       "default": 3,
+       "maximum": 5,
+       "description": "Timestep shift factor. 3.0 recommended for turbo models."
+      },
+      "vocal_language": {
+       "type": "string",
+       "title": "Vocal Language",
+       "default": "unknown",
+       "examples": [
+        "en",
+        "es",
+        "zh",
+        "ja"
+       ],
+       "description": "Vocal language code (e.g., 'en', 'zh', 'ja', 'ko'). Use 'unknown' for auto-detection."
+      },
+      "infer_method": {
+       "type": "string",
+       "title": "Infer Method",
+       "default": "ode",
+       "enum": [
+        "ode",
+        "sde"
+       ],
+       "description": "Diffusion inference method. 'ode' (Euler) is faster and deterministic. 'sde' (stochastic) may produce varied results."
+      },
+      "enable_safety_checker": {
+       "type": "boolean",
+       "title": "Enable Safety Checker",
+       "default": true,
+       "description": "Check input content for safety. Disabling requires account authorization."
+      },
+      "seed": {
+       "title": "Seed",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Random seed for reproducibility."
+      },
+      "guidance_scale": {
+       "minimum": 1,
+       "type": "number",
+       "title": "Guidance Scale",
+       "default": 7,
+       "maximum": 20,
+       "description": "Classifier-free guidance scale. Only applies to base models, ignored by turbo."
+      },
+      "num_outputs": {
+       "minimum": 1,
+       "type": "integer",
+       "title": "Num Outputs",
+       "default": 1,
+       "maximum": 4,
+       "description": "The number of audio samples to generate."
+      },
+      "time_signature": {
+       "type": "string",
+       "title": "Time Signature",
+       "default": "",
+       "examples": [
+        "4"
+       ],
+       "enum": [
+        "",
+        "2",
+        "3",
+        "4",
+        "6"
+       ],
+       "description": "Time signature: 2 for 2/4, 3 for 3/4, 4 for 4/4, 6 for 6/8."
+      },
+      "lm_temperature": {
+       "minimum": 0,
+       "type": "number",
+       "title": "Lm Temperature",
+       "default": 0.85,
+       "maximum": 2,
+       "description": "LM sampling temperature. Higher values produce more creative/diverse output."
+      }
+     },
+     "description": "Base input for ACE-Step 1.5 music generation.\n```"
+    },
+    "AceStep15Output": {
+     "type": "object",
+     "required": [
+      "audio",
+      "audios"
+     ],
+     "x-fal-order-properties": [
+      "audio",
+      "audios",
+      "bpm",
+      "duration",
+      "key_scale",
+      "time_signature",
+      "enhanced_prompt"
+     ],
+     "title": "AceStepV15Output",
+     "properties": {
+      "time_signature": {
+       "title": "Time Signature",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "4"
+       ],
+       "description": "Detected/used time signature"
+      },
+      "audios": {
+       "type": "array",
+       "items": {
+        "$ref": "#/components/schemas/GeneratedAudio"
+       },
+       "title": "Audios",
+       "description": "List of generated audio files"
+      },
+      "duration": {
+       "title": "Duration",
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        30
+       ],
+       "description": "Audio duration in seconds"
+      },
+      "key_scale": {
+       "title": "Key Scale",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Detected/used key"
+      },
+      "audio": {
+       "$ref": "#/components/schemas/Audio",
+       "examples": [
+        {
+         "content_type": "audio/flac",
+         "file_size": 1995603,
+         "url": "https://fal.media/files/panda/K0Fvk-Qh5ujibopcCqX_a_b44bec6a-c1e8-56fc-bbe5-44f9472ae8e6.flac",
+         "file_name": "b44bec6a-c1e8-56fc-bbe5-44f9472ae8e6.flac"
+        }
+       ],
+       "description": "Preview of the first generated audio file for quick playback"
+      },
+      "enhanced_prompt": {
+       "title": "Enhanced Prompt",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "LM-enhanced prompt (if thinking=True)"
+      },
+      "bpm": {
+       "title": "Bpm",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        120
+       ],
+       "description": "Detected/used BPM"
+      }
+     },
+     "description": "Output for ACE-Step 1.5 music generation."
+    },
+    "GeneratedAudio": {
+     "type": "object",
+     "required": [
+      "audio",
+      "seed"
+     ],
+     "x-fal-order-properties": [
+      "audio",
+      "seed"
+     ],
+     "title": "GeneratedAudio",
+     "properties": {
+      "audio": {
+       "$ref": "#/components/schemas/Audio",
+       "examples": [
+        {
+         "content_type": "audio/flac",
+         "file_size": 1995603,
+         "url": "https://fal.media/files/panda/K0Fvk-Qh5ujibopcCqX_a_b44bec6a-c1e8-56fc-bbe5-44f9472ae8e6.flac",
+         "file_name": "b44bec6a-c1e8-56fc-bbe5-44f9472ae8e6.flac"
+        }
+       ],
+       "description": "Generated audio file"
+      },
+      "seed": {
+       "type": "integer",
+       "title": "Seed",
+       "examples": [
+        42
+       ],
+       "description": "Seed used for this generation"
+      }
+     },
+     "description": "Single generated audio output."
+    },
+    "Audio": {
+     "type": "object",
+     "required": [
+      "url"
+     ],
+     "title": "Audio",
+     "x-fal-order-properties": [
+      "url",
+      "content_type",
+      "file_name",
+      "file_size"
+     ],
+     "properties": {
+      "content_type": {
+       "title": "Content Type",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "image/png"
+       ],
+       "description": "The mime type of the file."
+      },
+      "file_size": {
+       "title": "File Size",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        4404019
+       ],
+       "description": "The size of the file in bytes."
+      },
+      "url": {
+       "type": "string",
+       "title": "Url",
+       "description": "The URL where the file can be downloaded from."
+      },
+      "file_name": {
+       "title": "File Name",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "z9RV14K95DvU.png"
+       ],
+       "description": "The name of the file. It will be auto-generated if not provided."
+      }
+     }
+    }
+   }
+  },
+  "paths": {
+   "/fal-ai/ace-step-1.5/requests/{request_id}/status": {
+    "get": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      },
+      {
+       "name": "logs",
+       "in": "query",
+       "required": false,
+       "schema": {
+        "type": "number",
+        "description": "Whether to include logs (`1`) in the response or not (`0`)."
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "The request status.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/QueueStatus"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/fal-ai/ace-step-1.5/requests/{request_id}/cancel": {
+    "put": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "The request was in the queue. fal removed it from the queue.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "OK"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "OK"
+         }
+        }
+       }
+      },
+      "202": {
+       "description": "The request is in progress. fal sent a cancellation signal to the runner.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "CANCELLATION_REQUESTED"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "CANCELLATION_REQUESTED"
+         }
+        }
+       }
+      },
+      "400": {
+       "description": "The request is already complete.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "ALREADY_COMPLETED"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "ALREADY_COMPLETED"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "The request was not found, or you do not have access to it.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "NOT_FOUND"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "NOT_FOUND"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/fal-ai/ace-step-1.5": {
+    "post": {
+     "requestBody": {
+      "required": true,
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AceStep15Input"
+        }
+       }
+      }
+     },
+     "responses": {
+      "200": {
+       "description": "The request status.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/QueueStatus"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/fal-ai/ace-step-1.5/requests/{request_id}": {
+    "get": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "Result of the request.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/AceStep15Output"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "servers": [
+   {
+    "url": "https://queue.fal.run"
+   }
+  ],
+  "security": [
+   {
+    "apiKeyAuth": []
+   }
+  ]
+ }
+}
