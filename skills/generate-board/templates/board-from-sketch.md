@@ -14,6 +14,6 @@ Redraw the user's rough sketch as a storyboard frame for one shot of an animated
 Draw it in the board style, exactly as follows:
 {{board_style}}
 
-The other attached images, in order: {{references}} Use them only so each character is recognisably who they are, with their proportions; never to move, add, or remove anything the sketch shows. Do not switch to a finished or coloured rendering style.
+Use the characters' A-pose views and sheets only so each character is recognisably who they are, with their proportions; never to move, add, or remove anything the sketch shows. Do not switch to a finished or coloured rendering style.
 
 No colour, no fine detail, and no text, captions, panel numbers, or borders anywhere in the image.

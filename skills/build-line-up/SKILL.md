@@ -78,7 +78,7 @@ Never drop a subject's base reference to make room and describe the subject in w
 With several references, the model cannot guess which image is which subject, or how big each should be. A line-up prompt says both before anything else. Write it in this order, for any model:
 
 1. **What the image is:** "a line-up" or "a height chart" for an animated production: its subjects side by side at true relative scale, the source of truth for their sizes.
-2. **The references,** one line each, in the order sent, saying what each is and how it was made: "The first attached image is a generated character model of Mira in a symmetrical A-pose, seen straight from the front, a textured viewport capture." The style sheet last, for line, colour, and light only. Never describe in words what the references show.
+2. **The references,** each named by what it is where the prompt uses it, never by number, and never described, neither how it was made nor what it shows (the user, 2026-11-27): "Mira, as her character model draws her". The style sheet, sent last, is named for line, colour, and light only.
 3. **The order and placement:** left to right, each by name, all in the same view, standing on one ground line, evenly spaced, not overlapping.
 4. **The heights:** each subject's height as a number and as a landmark against the anchor, such as "Tom: 120 cm, the top of his head level with Mira's shoulder". Models follow a landmark better than a number; give both.
 5. **The labels:** each name beneath its subject; on a height chart, the grid's lines and their numbers, in the one unit. Keep labels to a word or a number.
@@ -91,8 +91,9 @@ Put each part into its field in the model's syntax, as its prompt skill says: th
 
 ### Filling the templates
 
-- `{{references_list}}` names each attached image on its own line, in the order sent, saying what it is and how it was made, such as "1. A generated character model of Mira in a symmetrical A-pose, seen straight from the front, a textured viewport capture." or "2. The reference sheet of the cart, a generated turnaround." When the style sheet is sent, its line is last: "The concept's style sheet: match its line, colour, and light, not its subjects."
-- `{{subjects}}` is one line per subject, left to right, from the plan: its name, the attached image that shows it, its height, and its landmark against the anchor. Its look and outfit are in its image, never in words. Each height is written as its fact, `{{<subject>: height}}`, filled from canon, never typed in by hand.
+- Each attached image is named by what it is where the prompt uses it, never by its number or order, and never described (the user, 2026-11-27), such as "Mira's character model" or "the reference sheet of the cart". The images are still sent in the plan's order, the style sheet last.
+- `{{style_sheet}}` is empty, or, when the style sheet is sent, " Line, colour, and light are the style sheet's, not its subjects."
+- `{{subjects}}` is one line per subject, left to right, from the plan: its name, its image named by what it is, such as "as Mira's character model draws her", its height, and its landmark against the anchor. Its look and outfit are in its image, never in words. Each height is written as its fact, `{{<subject>: height}}`, filled from canon, never typed in by hand.
 - `{{identity_features}}` is "faces, shapes, and markings" when the line-up mixes kinds of subject; "faces, hair, and markings" when all are characters or creatures; and "shapes, parts, and markings" when none are.
 - `{{stance}}` is "characters and creatures standing in a neutral relaxed pose, everything else at rest on the ground", trimmed to the kinds present.
 - `{{aspect_ratio}}` is "16:9" for up to five subjects, and the widest shape the model makes for more.

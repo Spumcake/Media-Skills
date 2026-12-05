@@ -4,7 +4,7 @@ quality: high
 ---
 ## Prompt
 
-Create a clean colour model for {{name}}, the {{kind}} shown in the attached images: the single source of truth for its exact colours.{{references_line}} Redraw it from the front and the back exactly as the attached images show it, and do not change any colour.{{style_sheet_line}} Do not switch to another rendering style.
+Create a clean colour model for {{name}}, the {{kind}} in {{reference_name}}: the single source of truth for its exact colours.{{references_line}} Redraw it from the front and the back exactly as {{reference_name}} shows it, and do not change any colour.{{style_sheet_line}} Do not switch to another rendering style.
 
 A wide landscape page on a plain white background, with small, legible labels.
 

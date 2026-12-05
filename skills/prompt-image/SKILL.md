@@ -16,11 +16,12 @@ Use this skill every time an image prompt is written, and check the prompt again
 - **Only what can be seen.** Light: its colour, where it comes from, where it falls, how hard its edges are. Colour: named hues and how saturated. Surfaces: matte, glossy, painted, rough. Shape and edges: simplified, blocky, soft. Detail: what is kept, what is dropped. Composition: what is in the foreground, what is centred, what is empty.
 - **Turn a feeling into what shows it.** Not `lonely`, but `one small pool of cool white light on the counter, the rest of the room in shadow, every stool empty`. Not `tense`, but `the dark front door the darkest shape in the frame`.
 - **Be literal about anything odd.** Vague phrases such as `something slightly wrong` are read as supernatural or as distortions. Name the exact thing, or leave it out.
-- **Say what each attached image is** and how it was made, in one plain sentence each, as the [prompt roles](../../docs/prompt-roles.md) say, and describe nothing the images already show.
+- **Name each reference by what it is, and never describe what it shows.** As the user set on 2026-11-27: "if there is an image reference DO NOT double dip by trying to describe the contents of the image you reference - THATS WHY THE IMAGE REFERENCE IS THERE - so you don't have to do that", and "The model should know which image is the style guide so you don't need to refer to it as 'image NUM'". Call each attached image what it is, such as "the style guide" or "the character reference", never "image 1", and write nothing about its look, colours, shapes or contents.
+- **Keep the user's own sentences whole.** When the user gives the words, send them exactly, every term kept, such as "style guide"; never trim or reword them ("you malformed my request and cut any mention of 'style guide'").
 - **Group by kind:** what to make; the time and light; the colours; the paint or surface; the detail level; what to keep from the image.
 - **Name the detail level concretely:** `large flat shapes, no small objects, labels as blank shapes, no fine texture`, not only `minimal`.
 - **Canonical values by name.** A value the pipeline's table holds, such as a colour, a side of the frame, or a thing's position, is written in the template as `{{<element>: <fact>}}`, such as `{{the front door: side in the far-end frame}}`, and filled from the table; never typed in by hand.
-- **A few labelled lines in all,** about a hundred words at most beyond the fixed template text. Long prompts make models drop parts.
+- **Short, and leave the model room.** A few lines in all, about a hundred words at most beyond the fixed template text. As the user said on 2026-11-27, long prompts "with way too much context" don't give "the model enough to think about on their own", and make models drop parts.
 
 ## What never goes in
 

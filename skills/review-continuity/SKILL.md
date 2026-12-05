@@ -40,7 +40,7 @@ Characters who read as minors, and a recognisable real person's likeness or voic
 A review prompt says what the result is, what each file is, what the written references say, what to check, and how to report. Write it in this order, for any model:
 
 1. **What the result is:** its kind, its name, the film, and its job in one line, such as "the keyframe for shot 3-2, the first frame its clip is animated from". The job tells the model what matters most.
-2. **The files,** numbered in the order sent: the result's samples first, each with its frame number and time, or its word; then the references, each subject's together, a character's front A-pose view first, then its other A-pose views and sheets, or another subject's reference sheet first; then the place's, then the neighbouring shots', and the style sheet last. Say what each reference fixes, such as "Mira's front A-pose view: her face, hair, proportions, and outfit". A model cannot guess which reference is for what.
+2. **The files,** each named by what it is, never by number, in the order sent: the result's samples first, each with its frame number and time, or its word; then the references, each subject's together, a character's front A-pose view first, then its other A-pose views and sheets, or another subject's reference sheet first; then the place's, then the neighbouring shots', and the style sheet last. Say what each reference fixes, such as "Mira's front A-pose view: her face, hair, proportions, and outfit". A model cannot guess which reference is for what.
 3. **The written references,** quoted from their published artifacts and facts, never reworded or typed by hand: the colour list's rows, the line-up's heights and landmarks, the style guide's rules, the colour script's line, the shot list's row, and the script's lines. In the prompt, each canonical value is written as `{{<element>: <fact>}}`, filled from the pipeline's table. Written values settle what an image leaves unclear.
 4. **The checks,** one short line each, each concrete enough to see or hear, and each against a named reference: "her jacket is Rust, #B5512C, as her colour list gives it", not "her colours are right". Leave out the checks the result has no reference for.
 5. **How to report:** every difference, however small; where; against what; what it should be; whether it blocks approval or is a note; and the evidence. No score, no verdict, no fix.
@@ -48,7 +48,7 @@ A review prompt says what the result is, what each file is, what the written ref
 
 Leave out praise, taste, and anything about how the result was made. Keep each check to a line; a long prompt with many images makes a model skip checks. When the samples and references are more than one request takes, split the samples across requests in time order, each sent with the same references and the same checks, and overlapping by one sample.
 
-Put the words in `prompt`, and the files, numbered as the prompt numbers them, in `references`, by the [prompt roles](../../docs/prompt-roles.md); or by the names the language model's workflow skill gives when it does not take roles. Each reference is named by its canonical artifact, with its role, such as "image 3, `<character>: A-pose front`, her face, hair, proportions, and outfit".
+Put the words in `prompt`, and the files in `references`, in the order the prompt names them, by the [prompt roles](../../docs/prompt-roles.md); or by the names the language model's workflow skill gives when it does not take roles. Each reference is named by its canonical artifact and what it is for, never by number, such as "`<character>: A-pose front`, for her face, hair, proportions, and outfit"; `request.py` sends that name beside the image, so the model knows which is which (the user, 2026-11-27).
 
 ## 1. Gather the references
 
@@ -98,7 +98,7 @@ The setup takes the frames as part of the request. Label each in the request by 
 
 Fill the kind's template, following the review prompts above:
 
-- `{{files}}` is one numbered line per file, in the order sent, with what it is and what it fixes.
+- `{{files}}` is one line per file, in the order sent, naming what it is and what it fixes, never numbered.
 - `{{written_references}}` quotes each written reference under its name.
 - `{{result_job}}` is one line on what the result is for and what comes next from it.
 - Keep only the groups of checks step 1 gives for the result's kind, and remove the rest. A group whose reference is missing is removed, and named in the prompt as one to list under "Could not check".

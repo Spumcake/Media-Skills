@@ -2,7 +2,7 @@
 
 You are reviewing the final shot "{{result_name}}" from "{{title}}", an animated film, for continuity errors before the user approves it. It is {{seconds}} seconds long, at {{frame_rate}} frames a second. It was made from the line-art shot {{source_shot}}, which fixed its drawing, motion, and timing; this shot adds colour, light, and the background. Find every way it differs from what it must agree with, below, and report each one. You do not score it, judge its taste, or fix it: the user decides what to do about each difference.
 
-The images are attached in this order. First, frames sampled from the final shot, in time order, each with its frame number and time; then the line-art shot's frames at the same frame numbers; then the references, each with what it fixes:
+Attached are frames sampled from the final shot, in time order, each with its frame number and time; then the line-art shot's frames at the same frame numbers; then the references, each with what it fixes:
 
 {{files}}
 

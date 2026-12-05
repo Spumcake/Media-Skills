@@ -221,12 +221,28 @@ def estimate(spec):
     return "unknown: no price for this endpoint"
 
 
+def unnamed_roles(spec):
+    """Each image reference whose role the prompt does not use: a reference is named in the prompt by its role, the very
+    words, never by number (the user, 2026-11-27), so its role and its name agree. A prompt-less request is not checked."""
+    prompt = (spec.get("prompt") or "").lower()
+    if not prompt: return []
+    return [r.get("role") for r in spec.get("references", [])
+            if r.get("role") and (mimetypes.guess_type(r.get("file") or "")[0] or "").startswith("image/")
+            and r["role"].lower() not in prompt]
+
+
+def warn_unnamed(spec):
+    for role in unnamed_roles(spec):
+        print('warning: the prompt never names the reference "%s" by its role; name it in the prompt in those words' % role, file=sys.stderr)
+
+
 def plan_cmd(spec_file, as_json=False):
     spec = json.load(open(spec_file))
     root = project_root(os.path.dirname(os.path.abspath(spec_file)) if spec.get("project") is None else spec["project"])
     guard(root, write=False)
     if spec.get("spec", 1) > SPEC_FORMAT: sys.exit("this spec is format %s, newer than this checkout's %d" % (spec["spec"], SPEC_FORMAT))
     p = plan_of(spec, root)
+    warn_unnamed(spec)
     if as_json: print(json.dumps(p, indent=1, ensure_ascii=False)); return
     ep = p["endpoint"]
     print("Sends to: %s, %s, %s" % (ep["kind"], ep["model"] or "its default model", json.dumps(ep["settings"])))
@@ -610,7 +626,8 @@ def ask(model, prompt, files=(), to=None, key_file=None, effort=None):
     content = [{"type": "text", "text": prompt}]
     for f in files:
         mime = mimetypes.guess_type(f)[0] or ""
-        if mime.startswith("image/"):
+        if mime.startswith("image/"):   # named by its file, as a text file is, so the prompt can call it by name
+            content.append({"type": "text", "text": "%s:" % os.path.basename(f)})
             content.append({"type": "image_url", "image_url": {"url": "data:%s;base64,%s" % (mime, base64.b64encode(open(f, "rb").read()).decode())}})
         else:
             content.append({"type": "text", "text": "%s:\n%s" % (os.path.basename(f), open(f, errors="replace").read())})
@@ -674,12 +691,14 @@ def openrouter_image(spec, root, tmp, key_file):
 
 def language_model(spec, root, tmp, key_file, service):
     """A language model's answer, through OpenAI or OpenRouter: one chat completion, its answer filed as text. A
-    reference is sent as text when it is a text file, or as an image when it is a picture."""
+    reference is sent as text when it is a text file, or as an image when it is a picture, each after its role, the
+    name the prompt calls it by, so the model knows which is which (the user, 2026-11-27: never "image 1")."""
     ep = spec["endpoint"]
     content = [{"type": "text", "text": spec["prompt"]}]
     for r in spec.get("references", []):
         f = os.path.join(root, r["file"]); mime = mimetypes.guess_type(f)[0] or ""
         if mime.startswith("image/"):
+            content.append({"type": "text", "text": "%s:" % (r.get("role") or os.path.basename(r["file"]))})
             content.append({"type": "image_url", "image_url": {"url": "data:%s;base64,%s" % (mime, base64.b64encode(open(f, "rb").read()).decode())}})
         else:
             content.append({"type": "text", "text": "%s:\n%s" % (r.get("role") or r["file"], open(f, errors="replace").read())})
@@ -692,7 +711,7 @@ def language_model(spec, root, tmp, key_file, service):
     req = urllib.request.Request(url, json.dumps(body).encode(), {"Authorization": "Bearer " + k, "Content-Type": "application/json"})
     sent = {"service": "OpenRouter" if service == "openrouter" else "OpenAI", "url": url, "model": ep["model"],
             "settings": ep.get("settings", {}),
-            "references_sent_as": "in the user message after the prompt, in the order listed: text files as text, pictures as images"}
+            "references_sent_as": "in the user message after the prompt, in the order listed, each after its role: text files as text, pictures as images"}
     raw = urllib.request.urlopen(req, timeout=ep.get("timeout", 600)).read()
     keep(raw, sent)   # the paid reply is on disk before anything else is done with it
     paths, result = decode(service + "-text", raw, tmp, ep)
@@ -920,6 +939,7 @@ def run(spec_file, stand=False, key_file=None, expect=None):
     if expect:   # the approval is bound to what spends: the plan is worked out again, and must be the one approved
         got = plan_of(spec, root)["hash"]
         if got != expect: sys.exit("refused: what this would send is not the plan approved (%s, now %s): plan it again" % (expect[:12], got[:12]))
+    warn_unnamed(spec)
     started = now()
     rid = spec.get("id") or "%s-%s" % (stamp(started), slug(spec["name"]))
     kind = spec["endpoint"]["kind"]
@@ -1082,7 +1102,7 @@ def finish(root, spec, rid, started, refs, paths, sent, result, stand):
         srcs = [dict(by_name.get(os.path.basename(p), {}), file=o) for p, o in zip(paths, outputs)]
     data = {"record": 2, "id": rid, "name": spec["name"], "skill": spec.get("skill"), "pipeline": spec.get("pipeline"),
             "chain": spec.get("chain"), "step": spec.get("step"), "started": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "finished": now().strftime("%Y-%m-%dT%H:%M:%SZ"), "asked": spec.get("asked"), "why": spec.get("why"),
+            "session": os.environ.get("CLAUDE_CODE_SESSION_ID"), "finished": now().strftime("%Y-%m-%dT%H:%M:%SZ"), "asked": spec.get("asked"), "why": spec.get("why"),
             "depends_on": spec.get("depends_on", []), "sent": sent, "prompt": spec.get("prompt"),
             "references": refs, "canon": spec.get("canon", []), "scripts": spec.get("scripts", []),
             "sources": srcs, "outputs": outputs, "output_sha256": {o: sha(os.path.join(root, o)) for o in outputs},

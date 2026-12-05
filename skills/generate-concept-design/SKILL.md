@@ -53,8 +53,8 @@ A concept prompt says what the picture is for, then what the subject must be, th
 2. **The subject:** what it is, its role, and the brief's must-haves, in the same words in every direction. Name it as the script does, or by role ("the night watchman"), never by a real person's name.
 3. **The direction:** the one or two lines that change between directions, such as "a tall, narrow silhouette; long coat; brass and leather". Change shapes and proportions before colours; a palette swap is not a new direction.
 4. **The layout:** for a subject, the whole of it in a three-quarter view on a plain ground, with at most two small close-ups of the details that make it recognisable. For a place, one wide view that shows its layout, its scale, and what makes it this place.
-5. **The look:** the style guide's written rules, quoted, not reworded: shapes, line, colour, light, and texture. With no style guide, the look the user described, in concrete terms.
-6. **The references,** when there are any: what each one is, in the order they are sent, and what to keep from it. A sketch keeps its pose and the main shapes of its design, redrawn cleanly in the look. The style sheet comes last, for its line, colour, and light only, never its subjects.
+5. **The look:** when the style sheet is sent, the style sheet's, named, never its rules quoted beside it (the user, 2026-11-27); otherwise the style guide's written rules, quoted, not reworded: shapes, line, colour, light, and texture. With no style guide, the look the user described, in concrete terms.
+6. **The references,** when there are any: each named by what it is, never by number, and never described, and what to keep from it. A sketch keeps its pose and the main shapes of its design, redrawn cleanly in the look. The style sheet comes last, for its line, colour, and light only, never its subjects.
 7. **What to leave out:** text, logos, borders, extra figures, and anything the brief rules out, as a plain sentence.
 
 Keep each part to a sentence or a few short lines, as `prompt-image` says. Keep every part but the direction the same between directions, so the differences the user sees are the directions' differences. Leave out what the model ignores, as its prompt skill says.
@@ -63,9 +63,11 @@ Put each part into its field in the model's syntax, as its prompt skill says: th
 
 ## Filling the templates
 
-- `{{references_line}}` says what each attached image is, in order, such as "The first attached image is the user's sketch: keep its pose and the main shapes of its design, redrawn cleanly in this look. The last attached image is the concept's style sheet: match its line, colour, and light, not its subjects." With nothing attached, it is empty.
-- `{{style_sheet_line}}` is " The last attached image is the concept's style sheet: match its line, colour, and light." when one is sent; otherwise it is empty.
-- `{{references_list}}` names each attached image on its own line, in the order sent, such as "1. Direction A, which leads."
+- Each attached image is named by what it is where the prompt uses it, never by its number or order, and never described (the user, 2026-11-27). The images are still sent in the order the steps below give.
+- `{{look}}` is "In the style sheet's look." when the style sheet is sent, and the style guide's rules are then not quoted (the user, 2026-11-27); with no style sheet sent, it is "The look, exactly as follows: " and the style guide's written rules, quoted.
+- `{{references_line}}` says what to keep from each attached image, naming it by what it is, such as "Keep the pose and the main shapes of the design in the user's sketch, redrawn cleanly in this look. Match the style sheet's line, colour, and light, not its subjects." With nothing attached, it is empty.
+- `{{style_sheet_line}}` is " Match the style sheet's line, colour, and light." when one is sent; otherwise it is empty.
+- `{{designs}}` names the chosen directions sent, such as "design directions A and B"; `{{lead}}` names the one that leads, such as "design direction A". Each image's role is the name the prompt uses.
 - **For a character or a creature,** `{{stance}}` is "full body, standing in a relaxed pose that shows its character", and `{{identity_features}}` is "face, hair, eyes, skin, and markings" as it has them.
 - **For a prop or a vehicle,** `{{stance}}` is "at rest on a level surface", and `{{identity_features}}` is its shape, parts, and markings.
 - **For a place,** `{{concept_kind}}` is "concept painting", `{{aspect_ratio}}` is "16:9", and `{{identity_features}}` is its layout, architecture, and materials. For any other subject, `{{concept_kind}}` is "concept design" and `{{aspect_ratio}}` is "3:2".
@@ -103,7 +105,7 @@ The user chooses one direction, asks for a mix, or asks for new directions; neve
 When the user asks for a mix or changes, fill [the refine template](templates/concept-refine.md):
 
 - send the chosen direction whose design leads first, then any other chosen direction, then the sketches, then the style sheet last;
-- say what to take from each, such as "the silhouette and coat of the first; the hat and colours of the second";
+- say what to take from each, such as "the silhouette and coat of design direction A; the hat and colours of design direction B";
 - say what must not change.
 
 Each round is a new paid request, and needs the user's yes. Inspect it against what the user asked for, and report drift honestly. Repeat until the user says the design is settled.

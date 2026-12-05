@@ -6,10 +6,7 @@ quality: high
 
 Create a clean height chart for the animated production "{{concept}}": its subjects side by side at true relative scale against a grid of heights, the single source of truth for their sizes.
 
-The attached images, in order:
-{{references_list}}
-
-Draw each subject exactly as its own attached image shows it: the same proportions, {{identity_features}}, colours, and style. Do not switch to another rendering style, and do not make the subjects more alike.
+Draw each subject exactly as its own image, named with it below, shows it: the same proportions, {{identity_features}}, colours, and style.{{style_sheet}} Do not switch to another rendering style, and do not make the subjects more alike.
 
 A wide landscape page on a plain white background, with small, legible labels.
 

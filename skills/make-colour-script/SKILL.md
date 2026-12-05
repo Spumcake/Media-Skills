@@ -82,8 +82,8 @@ When a check fails, build a corrected prompt as the [prompt roles](../../docs/pr
 One request per keyframe, each filled from [the keyframe template](templates/keyframe.md), quoting its beat's line of colour logic as its facts. The first three are the opening, the biggest turn, and the ending, so the user can judge the range before the rest.
 
 - Send the style sheet last, and before it any A-pose view, reference sheet, or grey form pass of a place the user wants the keyframe to show, each by its canonical artifact with its role, within the number of references the model takes.
-- Fill `{{style_rules}}` with the style guide's shapes and texture, quoted as their facts, or the look the user described when there is no style guide.
-- Fill `{{references_line}}` with what each attached image is, in order, ending "The beat's own colour and light, above, win over the colours of every attached image." With nothing attached, it is empty.
+- Fill `{{look}}` with "the style sheet's" when the style sheet is sent, and the style guide's rules are then not quoted (the user, 2026-11-27); otherwise the style guide's shapes and texture, quoted as their facts, or the look the user described when there is no style guide.
+- Fill `{{references_line}}` with what to take from each attached image, each named by what it is, never by its number or order, and never described (the user, 2026-11-27), such as "The diner is as its grey form pass shows it.", ending "The beat's own colour and light, above, win over the colours of every attached image." With nothing attached, it is empty.
 - Inspect each against its line of colour logic, and report honestly where it drifted, such as a cold beat that came out warm.
 
 **The user approves** each keyframe, or asks for it again as a new request. Each approved keyframe is published by `project-pipeline` as `beat <number>: colour key`, made from the colour script and its references; a rejected one is never used as an input again.

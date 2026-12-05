@@ -4,7 +4,7 @@ quality: high
 ---
 ## Prompt
 
-Create a clean style sheet for the animated production "{{concept}}": one page that shows its look, part by part, as the single source of truth for every later image. Match the attached images exactly, the first above all: its drawing, line, colour, and light. Do not switch to another rendering style.
+Create a clean style sheet for the animated production "{{concept}}": one page that shows its look, part by part, as the single source of truth for every later image. Match {{style_images}} exactly, {{lead_image}} above all: its drawing, line, colour, and light. Do not switch to another rendering style.
 
 A wide landscape page on a plain white background, with thin grey panel borders and small, legible labels:
 

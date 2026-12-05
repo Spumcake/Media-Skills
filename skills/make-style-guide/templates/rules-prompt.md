@@ -12,7 +12,7 @@ The brief, when there is one:
 
 {{brief}}
 
-The artwork, each piece with what it shows:
+The artwork, each piece by its name, and described only when it is not attached:
 
 {{artwork}}
 

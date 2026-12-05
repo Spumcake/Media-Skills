@@ -4,7 +4,7 @@ quality: high
 ---
 ## Prompt
 
-Create a clean pose sheet for {{name}}, the {{kind}} shown in the attached images: the single source of truth for how it moves and stands.{{references_line}}{{style_sheet_line}} Do not switch to another rendering style.
+Create a clean pose sheet for {{name}}, the {{kind}} in {{reference_name}}: the single source of truth for how it moves and stands.{{references_line}}{{style_sheet_line}} Do not switch to another rendering style.
 
 A wide landscape page on a plain white background, with thin grey panel borders and small, legible labels.
 
@@ -13,6 +13,6 @@ Header (a thin strip across the top): the title "Pose sheet" and the name "{{nam
 Panels: {{panel_count}} panels in a grid of {{rows}} rows, read left to right, top to bottom. Each shows the whole {{kind}} at the same scale, on a faint ground line, with its label beneath:
 {{poses}}
 
-Each pose is clear in silhouette and shows the {{kind}}'s personality: {{personality}}. The {{identity_features}}, proportions, {{form_word}}, and colours are identical in every panel, and exactly those of the first attached image.
+Each pose is clear in silhouette and shows the {{kind}}'s personality: {{personality}}. The {{identity_features}}, proportions, {{form_word}}, and colours are identical in every panel, and exactly those of {{reference_name}}.
 
 Nothing else: no background, props beyond those named in a pose, or notes. One {{kind}} only, once per panel.

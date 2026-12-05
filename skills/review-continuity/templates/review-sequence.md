@@ -2,7 +2,7 @@
 
 You are reviewing a sequence of {{shot_count}} shots from "{{title}}", an animated film, {{shots}}, for continuity errors across its cuts before the user approves it. Each shot has been reviewed on its own; this review looks at how they join. Find every way they differ from one another, or from what they must agree with, below, and report each one. You do not score them, judge their taste, or fix them: the user decides what to do about each difference.
 
-The images are attached in this order. First, for each shot in order, its first, middle, and last frames, each with its shot number, frame number, and time; then the references, each with what it fixes:
+Attached are, for each shot in order, its first, middle, and last frames, each with its shot number, frame number, and time; then the references, each with what it fixes:
 
 {{files}}
 

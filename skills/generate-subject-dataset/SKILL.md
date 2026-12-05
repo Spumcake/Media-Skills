@@ -35,13 +35,14 @@ The templates are written for any subject. Fill their subject words from the bri
 - **For a character or a creature:** `{{identity_features}}` is "face, hair, eyes, skin, and markings" as it has them; `{{form_word}}` is "outfit"; `{{expression_line}}` gives a row's expression, as a new line, such as `- Expression: surprised.`. For a character, `{{character}}` is its name, and `{{them}}` and `{{their}}` its pronouns.
 - **For any other subject,** such as a prop or a vehicle: `{{identity_features}}` is the shape, parts, and markings that make it recognisable; `{{form_word}}` is "variant"; `{{expression_line}}` is empty.
 - Every canonical value a slot holds, such as the subject's name or a prop's, is written in the step's template as `{{<element>: <fact>}}`, filled from the pipeline's table, never typed in by hand.
-- `{{references_list}}` names each attached image in the order sent, as a sentence saying what it is and how it was made, such as "The first attached image is a generated character model of Mira in a symmetrical A-pose, seen straight from the front, a textured viewport capture made for an animated film. The second is the same model seen from the back. The third is the concept's style sheet."
-- `{{subject_source}}` is "the first attached image" for a character, or "the attached reference sheets" for another subject.
-- `{{style_line}}` is "drawn in the style of the concept's style sheet, the last attached image" when one is sent; otherwise "drawn in this style:" and the brief's art style. `{{style_source}}` is "the last attached image, the concept's style sheet" when one is sent; otherwise "the first attached image".
-- `{{form_line}}`, for another subject's row in a variant, is a new line, `- {{Form_word}}: as the second attached image shows.`; otherwise it is empty.
-- `{{prop_line}}` names the prop by the image that shows it, such as "the mug from the third attached image, held in both hands", or "none".
-- A detail sheet's `{{subject_image}}` names the attached image of the subject, such as "the third attached image, the front A-pose of Mira", and its `{{relation}}` says how the detail belongs to the subject, such as "the prop {{name}} carries" or "a part of {{name}}".
-- In the outfit A-pose template, `{{outfit_image}}` says what the second image is and how it was made, and `{{outfit}}` is "the outfit from the second image". When no image shows the outfit, `{{outfit_image}}` is empty and `{{outfit}}` describes it in words.
+- Each attached image is named by what it is where the prompt uses it, never by its number or order, and never described, neither how it was made nor what it shows (the user, 2026-11-27), such as "Mira's front A-pose", "her A-pose from the back", or "the style sheet". The images are still sent in the order each step gives.
+- `{{subject_source}}` is "Mira's A-pose views" for a character, or "its reference sheets" for another subject.
+- `{{style_line}}` is "drawn in the style sheet's look" when one is sent; otherwise "drawn in this style:" and the brief's art style. `{{style_source}}` is "the style sheet" when one is sent; otherwise the prop's own image, named by what it is.
+- `{{form_line}}`, for another subject's row in a variant, is a new line, `- {{Form_word}}: as its {{form_word}} sheet shows.`; otherwise it is empty.
+- `{{prop_line}}` names the prop by the image that shows it, such as "the mug from its prop sheet, held in both hands", or "none".
+- A detail sheet's `{{prop_images}}` names the images that show the prop, such as "the photograph of the mug"; its `{{subject_image}}` names the attached image of the subject, such as "Mira's front A-pose", and its `{{relation}}` says how the detail belongs to the subject, such as "the prop {{name}} carries" or "a part of {{name}}".
+- In the outfit A-pose template, `{{outfit}}` names the outfit by the image that shows it, such as "the jacket in the photograph of a waiter's jacket". When no image shows the outfit, `{{outfit}}` describes it in words.
+- In the variant template, the image that shows the variant is named "the {{form_word}} image".
 
 What a prompt sent with images says is in the [prompt roles](../../docs/prompt-roles.md).
 
@@ -74,7 +75,7 @@ Something that appears once, and need not match anything, can stay in the prompt
 
 ## 3. Prompts
 
-Write one prompt per row from [the entry template](templates/entry.md), with the row's scene and the theme. When the concept has a style guide, send its style sheet last, after the subject's references; quote its written rules only for what the style sheet does not show. Say what each attached image is, then only what no image gives: the scene, framing, view, pose, expression, which prop, and background. Never describe the subject's look, outfit, or props in words. Keep the one-subject line unless the user's plan puts others in the scene.
+Write one prompt per row from [the entry template](templates/entry.md), with the row's scene and the theme. When the concept has a style guide, send its style sheet last, after the subject's references; quote its written rules only for what the style sheet does not show. Name each attached image by what it is, never by number, and never describe it, then say only what no image gives: the scene, framing, view, pose, expression, which prop, and background. Never describe the subject's look, outfit, or props in words. Keep the one-subject line unless the user's plan puts others in the scene.
 
 Attach, in this order:
 

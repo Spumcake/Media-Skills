@@ -46,7 +46,7 @@ Every image prompt here says what the picture is for, then what is in it, then h
 2. **The subject:** who or what, doing what, where. Describe characters by what they look like or by role ("the girl in the red cap"), never by a real person's name.
 3. **The layout,** when the image is a page: its shape, its panels in reading order, what each panel holds, and its labels. Say the labels' exact words in quotes, and keep them few and short; models misspell long text.
 4. **The look:** shapes and proportion, line, colour, light and shadow, and texture, in concrete terms an image can be checked against, such as "thick, even outer lines; flat colour; one soft shadow tone". Quote the written rules here rather than rewording them: each is written as its fact, `{{<concept>: palette}}`, filled from canon, never typed in by hand.
-5. **The references,** when there are any: what each one is, in the order they are sent, and what to keep from it, such as "the first attached image is the chosen style frame: match its line and colour exactly". Say what must not change, and that the model must not switch to another rendering style.
+5. **The references,** when there are any: each named by what it is, never by number, and never described (the user, 2026-11-27), and what to keep from it, such as "match the style frame's line and colour exactly". Say what must not change, and that the model must not switch to another rendering style.
 6. **What to leave out:** text, logos, borders, extra figures, or anything the request rules out. Say it plainly, as a sentence; a model reads "no text" better than a list of banned words.
 
 Keep each part to a sentence or a few short lines, as `prompt-image` says; a page with many panels needs each panel to be short. Leave out what the model ignores, as its prompt skill says.
@@ -61,7 +61,7 @@ Show the user the plan before anything runs: each request below, in order, with 
 
 ### Request 1: the written rules (write)
 
-A language-model request, built from [the rules prompt template](templates/rules-prompt.md): the user's request, the brief, a description of each piece of artwork, or the artwork itself as references when the language model takes images, and [the style guide template](templates/style-guide.md) as the exact form of its answer.
+A language-model request, built from [the rules prompt template](templates/rules-prompt.md): the user's request, the brief, the artwork itself as references when the language model takes images, each piece named by what it is and never described (the user, 2026-11-27), or a description of each piece only when it takes none, and [the style guide template](templates/style-guide.md) as the exact form of its answer.
 
 Check the answer before showing it: every section of the template is filled; each rule names the artwork it is drawn from, or is marked *proposed*; and each rule is concrete enough to check an image against, such as "thick, even outer lines; thin inner lines; no hatching" rather than "bold lines". When it is not, build a corrected prompt as the [prompt roles](../../docs/prompt-roles.md) say, as a new request.
 
@@ -90,6 +90,7 @@ An image-edit request: one **style sheet** from the chosen frame and the final r
 
 - Fill [the style sheet template](templates/style-sheet.md). Each look placeholder is written as the fact it quotes, such as `{{palette}}` as `{{<concept>: palette}}`, filled from canon.
 - Send `<concept>: style frame` first, then each piece of the user's artwork, each with its role. When the artwork settled the look and no frame was made, send the artwork alone.
+- `{{style_images}}` names the images sent, by what each is, such as "the style frame and the user's artwork", or "the user's artwork"; `{{lead_image}}` names the one sent first, such as "the style frame".
 - Inspect it against the rules and the chosen frame: line weight, shapes, palette, and light. A new version is a new paid request, and needs the user's yes.
 
 **The user approves.** The style sheet is published by `project-pipeline` as `<concept>: style sheet`, made from the style frame and the rules. A rejected sheet is never used as an input again.

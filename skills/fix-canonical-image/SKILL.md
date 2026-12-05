@@ -50,7 +50,7 @@ When there is any fix for the pre-vis, return to the pre-vis first: one `build-p
 
 ## 3. Fixes for the generation
 
-Fill [the cleanup template](templates/cleanup.md) as one image-edit request, with the generated image as its one reference, image 1, the image to correct. The prompt says what the image is, then lists each correction. Text fixes are for removing things, which works; counts and positions, such as the number of booths or the wall a door is on, do not change reliably by text, so fix them in the pre-vis and remake the image from it. Never inpaint: repainting a masked area changed little but surface materials and cost time and money. It describes nothing else, because the image carries it. The request asks for two candidates.
+Fill [the cleanup template](templates/cleanup.md) as one image-edit request, with the generated image as its one reference, the image to correct, named as such, never by number. The prompt names it, then lists each correction, describing nothing it shows. Text fixes are for removing things, which works; counts and positions, such as the number of booths or the wall a door is on, do not change reliably by text, so fix them in the pre-vis and remake the image from it. Never inpaint: repainting a masked area changed little but surface materials and cost time and money. It describes nothing else, because the image carries it. The request asks for two candidates.
 
 ## 4. Check
 
@@ -61,5 +61,5 @@ Fill [the cleanup template](templates/cleanup.md) as one image-edit request, wit
 One request per fix, at the source of its error, in the order to run them, with the fix plan that traces each:
 
 - **for the pre-vis:** one `build-previs` request with every change to the pre-vis and its key, each new and needed object added and each unwanted one removed; then the steps `pipeline.py touches` lists, each to run again as its own request;
-- **for the generation:** one image-edit request: the endpoint kind, image edit; the prompt from [the cleanup template](templates/cleanup.md), its corrections all removals; and its one reference, the generated image, image 1, the image to correct; two candidates;
+- **for the generation:** one image-edit request: the endpoint kind, image edit; the prompt from [the cleanup template](templates/cleanup.md), its corrections all removals; and its one reference, the generated image, the image to correct; two candidates;
 - the malformed objects, each with the wall whose square-on view will show it.

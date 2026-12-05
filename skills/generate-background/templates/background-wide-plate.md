@@ -6,9 +6,6 @@ quality: high
 
 A {{wide_or_tall}} background plate for one shot of an animated film with a camera move: {{place}} alone, with no characters, in the film's final look, large enough for the whole move, for characters to be composited over later.
 
-The attached images, in order:
-{{references_list}}
-
 The keyframes are for framing only: match their camera exactly, and do not draw their characters. Draw whole whatever they hide, as the place's views show it.
 
 - The camera's move: {{camera}}, near the {{view}} view, at {{camera_height}}, {{angle}}.
@@ -24,6 +21,6 @@ The place's layout, architecture, materials, and props are exactly those of its 
 The light: {{light}}, the same across the whole plate.
 The colour script's line for this beat: {{colour_script_line}}
 
-The look, exactly as follows: {{style_rules}}
+Draw it in the style sheet's look{{finish_plate}}.
 
 No characters, no shadows or reflections of characters, and no figures of any kind. No seams, no repeated sections, and no text, labels, logos, or borders anywhere in the image.

@@ -68,11 +68,11 @@ Characters are composited over the plate, so anything in the place that passes i
 Every plate's prompt says what the picture is, which reference is which, where the camera is, what no image gives, then its light and look. Write it in this order, for any model:
 
 1. **What the image is:** "a background plate for one shot of an animated film: the place alone, with no characters, in the film's final look, for characters to be composited over".
-2. **The references,** one line each, in the order sent, and what each fixes: "The first attached image is the texture pass of the Kitchen's view from the window camera, made under neutral light: the place, its layout, and its materials are fixed." The mood reference's line says it fixes the light only. The keyframe line always says it is for framing only, and that its characters are not drawn.
+2. **The references,** each named by what it is where the prompt uses it, never by number, and never described (the user, 2026-11-27), with what it fixes: "the place's layout, architecture, materials, and props are exactly those of its views". The mood reference fixes the light only. The keyframe is always for framing only, and its characters are not drawn.
 3. **The camera,** matching the keyframe exactly: the view it is nearest, its framing, its angle and height, and where the horizon and the floor line sit in the frame, such as "the horizon a third of the way up, the floor meeting the back wall just below the window". For a move, the plate's shape and where each framing sits on it.
 4. **What no image gives:** what the characters hide in the keyframe is drawn whole, as the views show it. Never list what the views already show.
 5. **The light:** the mood reference's light, named as its image, never described; and the colour script's line for the shot's beat, quoted.
-6. **The look:** the style guide's written rules for environments, line, colour, light, and texture, quoted. A plate is finished, not flat: this is the final look.
+6. **The look:** the attached style sheet's, named, never its rules quoted beside it (the user, 2026-11-27). A plate is finished, not flat: this is the final look.
 7. **What to leave out:** characters, their shadows and reflections, figures of any kind, text, labels, and borders. Say it plainly, as a sentence.
 
 Keep each part short. Say what must not change, every time. Leave out what the model ignores, as its prompt skill says.
@@ -87,7 +87,7 @@ Keep each part short. Say what must not change, every time. Leave out what the m
 6. The approved plate that set the plates' finish, once there is one.
 7. The style sheet, last.
 
-A plate in another mood is sent the setup's approved plate first, and an extension the plate so far first, since the first image is the one the model keeps most closely; the rest follow in the order above, without the finish plate.
+A plate in another mood is sent the setup's approved plate first, and an extension the plate so far first, since the image sent first is the one the model keeps most closely; the rest follow in the order above, without the finish plate.
 
 When the model takes fewer, leave out the other view first, then the primary canonical location, then the approved finish plate, and say which, for which plate, and ask the user before planning it. Never drop the nearest view, the mood reference, the keyframe, or the style sheet.
 
@@ -99,12 +99,12 @@ The mood reference fixes how the place is lit; the colour script's line fixes th
 
 - Put each part into its field in the model's syntax, as its prompt skill says: the words in `prompt`, what to avoid in `negative` when the model takes it, and the images, in order, in `references`, by the [prompt roles](../../docs/prompt-roles.md). Write each prompt with the setup's prompt writer, naming the prompt skill the workflow skill gives.
 - Every placeholder that stands for a canonical value, such as the place, the view, the horizon, or what passes in front, is written in the step's template as `{{<element>: <fact>}}`, such as `{{<shot>: horizon}}`, and filled from the pipeline's table, never typed in by hand.
-- `{{references_list}}` names each attached image on its own line, in the order sent, with what it fixes.
-- `{{style_rules}}` is the style guide's written rules for environments, line, colour, light, and texture, quoted.
+- Each attached image is named by what it is where the prompt uses it, never by its number or order, and never described: "the keyframe", "the place's views", "the mood reference", "the approved plate", "the plate so far", "the style sheet" (the user, 2026-11-27). The images are still sent in the order above.
+- `{{finish_plate}}` is empty, or, once the finish plate is approved, ", finished as the approved finish plate is". The style guide's written rules are not quoted, since the style sheet is attached (the user, 2026-11-27).
 - `{{colour_script_line}}` is the colour script's line for the shot's beat, quoted.
 - `{{in_front}}` is what passes in front of the characters, from the background plan, or "nothing".
 - `{{light}}` is "exactly as the mood reference shows it"; only when the user agreed to a plate with no mood reference for its mood, it is the light in words.
-- On a wide plate, `{{wide_or_tall}}` is "wide" for a pan or a truck and "tall" for a tilt or a crane; `{{horizon_change}}` is empty, or, for a tilt or a crane, says where the horizon sits at the start and at the end. `{{extension_line}}` is empty for a first request; for an extension, it is "The first attached image is the plate so far: keep everything in it exactly, and extend it {{direction}} by {{amount}}, with no seam where the new part meets it."
+- On a wide plate, `{{wide_or_tall}}` is "wide" for a pan or a truck and "tall" for a tilt or a crane; `{{horizon_change}}` is empty, or, for a tilt or a crane, says where the horizon sits at the start and at the end. `{{extension_line}}` is empty for a first request; for an extension, it is "Keep everything in the plate so far exactly, and extend it {{direction}} by {{amount}}, with no seam where the new part meets it."
 
 ## 1. Plan the plates
 

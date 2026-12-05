@@ -4,17 +4,16 @@ quality: high
 ---
 ## Prompt
 
-Image 1 is the layout of the shot. {{character_images}} Draw {{who}} into image 1, as {{their_images}} draw {{them}}. {{placement}} {{size}} {{expression}} {{direction}} {{changes}} Add nothing else to image 1.
+Draw {{who}} into the layout, as {{their_sheets}} draw {{them}}. {{placement}} {{size}} {{expression}} {{direction}} {{changes}} Add nothing else to the layout.
 
 ## Filling it
 
-Every sentence is either what an image is or something no image shows; nothing an image already shows is described, as `docs/prompt-roles.md` says. The images are the shot's animatic layout drawing first, then each character's animatic expression sheet, acting sheet, turnaround, and level-of-detail sheet, in that order. Example, Otis saying the line (2026-11-12):
+Each image is named by what it is, never by its number, and nothing an image shows is described, as `docs/prompt-roles.md` says (the user, 2026-11-27). The images are sent as the shot's animatic layout drawing first, then each character's animatic expression sheet, acting sheet, turnaround, and level-of-detail sheet, in that order. Example, Otis saying the line (2026-11-12):
 
-- `{{character_images}}`: "Images 2 to 5 are Otis's expression sheet, acting sheet, turnaround, and level-of-detail sheet."
-- `{{who}}`, `{{their_images}}`, `{{them}}`: "Otis", "images 2 to 5", "him".
+- `{{who}}`, `{{their_sheets}}`, `{{them}}`: "Otis", "his expression sheet, acting sheet, turnaround, and level-of-detail sheet", "him".
 - `{{placement}}`: where the character is against each thing they touch: "He stands behind the counter, halfway along it, leaning on both hands on its top; the counter hides him from the waist down."
-- `{{size}}`: the level-of-detail sheet's figure: "His size and detail are those of the third figure in image 5."
-- `{{expression}}`: the expression sheet's panel, by its label: "His expression is the panel \"the line\" in image 2."
+- `{{size}}`: the level-of-detail sheet's figure: "His size and detail are those of the third figure on his level-of-detail sheet."
+- `{{expression}}`: the expression sheet's panel, by its label: "His expression is the panel \"the line\" on his expression sheet."
 - `{{direction}}`: left empty. Where the character looks is the expression panel's, drawn for this shot in `generate-model-sheet`; when no panel looks the way the shot needs, make that panel first. Text that contradicts a panel loses to the drawing (2026-11-12).
 - `{{changes}}`: only what differs from the sheets: "The towel is under his right hand, the hand on the left of the frame, on the counter, not at his apron."
 

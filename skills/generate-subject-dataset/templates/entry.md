@@ -4,7 +4,7 @@ quality: high
 ---
 ## Prompt
 
-{{references_list}} I need a single illustration of {{name}}, with the same {{identity_features}}, proportions, and colours as {{subject_source}}, {{style_line}}.
+I need a single illustration of {{name}}, with the same {{identity_features}}, proportions, and colours as {{subject_source}}, {{style_line}}.
 
 - Scene: {{scene}}.
 - Framing: {{framing description}}.

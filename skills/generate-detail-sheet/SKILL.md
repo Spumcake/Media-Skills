@@ -38,7 +38,7 @@ The figures stand on one ground line at halving heights, so concept artwork can 
 
 Hand back to `project-requests`:
 
-- the request: the image-edit endpoint; the prompt as a template naming canon, `{{<element>: <fact>}}`; and the references by canonical artifact, each with its role, in the order to send them: the concept art reference alone, or, for the animatic, the concept art reference first and the animatic expression sheet second;
+- the request: the image-edit endpoint; the prompt as a template naming canon, `{{<element>: <fact>}}`; and the references by canonical artifact, each with its role, in the order to send them: the concept art reference alone, or, for the animatic, the concept art reference first and the animatic expression sheet second; the prompt names each by what it is, never by its number or order, and never describes it (the user, 2026-11-27);
 
 and, for the user to approve:
 

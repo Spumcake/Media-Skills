@@ -10,7 +10,7 @@ This direction: {{direction}}
 
 The layout: the whole {{kind}}, large, in a three-quarter view, {{stance}}, on a plain light background. Beside it, at most two small close-ups of the details that make it recognisable: {{details}}.
 
-The look, exactly as follows: {{style_rules}}
+{{look}}
 
 {{references_line}}
 

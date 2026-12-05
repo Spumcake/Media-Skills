@@ -42,13 +42,12 @@ For any other subject, about 36 images in four framings:
 
 One prompt per row, named for its id (for example `fb-front-hoodie`). A character's row is sent its textured front A-pose in the row's outfit first, then the A-pose view nearest the row's view when that is not the front; another subject's row is sent its reference sheet first, then the variant sheet when the row's variant is not the default. Then the prop sheet when the row has that prop, and the style sheet last.
 
-The prompt says what each attached image is and how it was made, then only what no image gives: the framing, the view and pose, the expression, which prop, and the background. It never describes the subject's look, outfit, or prop in words.
+The prompt names each attached image by what it is, never by its number or order, and never describes it, neither how it was made nor what it shows (the user, 2026-11-27); then it says only what no image gives: the framing, the view and pose, the expression, which prop, and the background. It never describes the subject's look, outfit, or prop in words.
 
-- `{{references_list}}` names each attached image in the order sent, such as "The first attached image is a generated character model of Mira in a symmetrical A-pose, seen straight from the front, a textured viewport capture made for an animated film. The second is the same model seen from the back. The third is the concept's style sheet."
-- `{{subject_source}}` is "the first attached image" for a character, or "the attached reference sheets" for another subject.
-- `{{style_line}}`: "drawn in the style of the concept's style sheet, the last attached image" when one is sent; otherwise "drawn in this style: {{art_style}}", the brief's art style.
-- `{{form_line}}`: for another subject's variant row, a new line, `- {{Form_word}}: as the second attached image shows.`; otherwise empty.
-- `{{prop_line}}`: the prop from its sheet, such as "the mug from the third attached image, held in both hands", or "none".
+- `{{subject_source}}` is "Mira's A-pose views" for a character, or "its reference sheets" for another subject.
+- `{{style_line}}`: "drawn in the style sheet's look" when one is sent; otherwise "drawn in this style: {{art_style}}", the brief's art style.
+- `{{form_line}}`: for another subject's variant row, a new line, `- {{Form_word}}: as its {{form_word}} sheet shows.`; otherwise empty.
+- `{{prop_line}}`: the prop from its sheet, such as "the mug from its prop sheet, held in both hands", or "none".
 
 ```markdown
 ---
@@ -57,7 +56,7 @@ quality: high
 ---
 ## Prompt
 
-{{references_list}} I need a single illustration of {{name}}, with the same {{identity_features}}, proportions, and colours as {{subject_source}}, {{style_line}}.
+I need a single illustration of {{name}}, with the same {{identity_features}}, proportions, and colours as {{subject_source}}, {{style_line}}.
 
 - Framing: {{framing description}}.
 - View: {{view}}, {{pose}}.{{form_line}}{{expression_line}}

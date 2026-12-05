@@ -4,7 +4,7 @@ quality: high
 ---
 ## Prompt
 
-Create a clean mouth chart for {{name}}, the {{kind}} shown in the attached images: the mouth shapes its lip-sync is drawn from, each labelled by its sound.{{references_line}}{{style_sheet_line}} Do not switch to another rendering style.
+Create a clean mouth chart for {{name}}, the {{kind}} in {{reference_name}}: the mouth shapes its lip-sync is drawn from, each labelled by its sound.{{references_line}}{{style_sheet_line}} Do not switch to another rendering style.
 
 A wide landscape page on a plain white background, with thin grey panel borders and small, legible labels.
 

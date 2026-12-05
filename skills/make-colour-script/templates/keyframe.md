@@ -17,7 +17,7 @@ The colour and light, exactly as follows:
 - Contrast: {{contrast}}
 - Feeling: {{feeling}}
 
-The look: {{style_rules}}, painted loosely, with fine detail left out so the colour reads.
+The look: {{look}}, painted loosely, with fine detail left out so the colour reads.
 
 {{references_line}}
 

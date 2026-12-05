@@ -10,7 +10,7 @@ This direction: {{direction}}
 
 The view: one wide, eye-level view that shows the whole place, its layout and its scale, with {{key_features}} clearly visible. Plain, even daylight, so its shapes and materials read clearly. No characters.
 
-The look, exactly as follows: {{style_rules}}
+{{look}}
 
 {{references_line}}
 
