@@ -27,7 +27,7 @@ Every prompt follows [prompt roles](../../docs/prompt-roles.md).
 - **What the series never has,** from the user or the series' brief, `codename_<name>/brief_premise.md` in spumcake-originals, such as `no echo`.
 - **A reference sound,** only when the user asks, and only a recording they have the right to use.
 
-When one is missing, say which and stop. Never invent a place or an action.
+What the request leaves unsaid, such as the place or the action, is elaborated from the request and the brief, as [prompt roles](../../docs/prompt-roles.md) says; never change what the brief establishes.
 
 ## The kinds and their templates
 

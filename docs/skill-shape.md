@@ -26,7 +26,7 @@ As the prompt engine is: "produce a ___ prompt from the following", such as "pro
 
 ## Templates
 
-A template holds prompt prose only, its fixed words and its `{{slots}}`; settings stay in the endpoint section. Slots take the user's words as given, the names of the files sent, and only what no file shows. A template written from the owner's own prompt keeps their words exactly. Where an endpoint needs its own prompt layout, as MiniMax H3 does, the template follows it.
+A template holds prompt prose only, its fixed words and its `{{slots}}`; settings stay in the endpoint section. Slots take the user's words as given, the names of the files sent, and only what no file shows. A template written from the owner's own prompt keeps their words exactly. Where an endpoint needs its own prompt layout, as MiniMax H3 does, the template follows it. A template is written for one endpoint, and its heading names it; another endpoint gets its own template, since wording tuned on one model does worse on another. The owner, 2026-12-05: "It works for seedream but the version we had when we started this session worked better for GPT, so the templates should be endpoint opinionated."
 
 **An image template** is the prompt engine's standalone prompt, in the Jack Kennedy prompt's sections where a part needs more than a phrase:
 1. the output: what the image is, its sheet line;
@@ -66,4 +66,4 @@ A skill ends by handing request-runner a spec, a JSON file written outside any r
 
 Each spec passes `python3 <request-runner>/request.py plan <spec>`, which sends nothing, with no warning about an unnamed reference. A send waits for the owner's yes to its cost; a skill never sends, retries, or records.
 
-A skill that writes context rather than a request, as style-guide does, has no endpoint section and no spec.
+A skill that writes context rather than a request, as interpret-artwork does, has no endpoint section and no spec.

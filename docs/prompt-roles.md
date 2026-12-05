@@ -40,7 +40,9 @@ Before a prompt is handed over, read each phrase and ask whether a painter could
 
 ## Filling the fields
 
-- **The user's wording is used as written.** Material the user supplies goes into the prompt as given, every term kept, never trimmed or reworded. The owner, 2026-11-27: "you malformed my request and cut any mention of 'style guide'".
+- **The user's wording is used as written.** Material the user supplies goes into the prompt as given, every term kept, never trimmed or reworded, except a name, which "A name in, never a name out" turns into what it achieves. The owner, 2026-11-27: "you malformed my request and cut any mention of 'style guide'".
+- **A name in, never a name out.** A brief or a request may name a brand, studio, film, IP, artist, or performer, as the owner wrote it; a prompt, a template, or a skill never does. The skill writes what that name achieves: for a picture, its shapes and proportions, materials, light, colour, and staging; for a sound, its instruments, tempo, timbre, and delivery. The owner, 2026-12-05: "As a prompt writer, your job is to understand how to achieve an aesthetic without using brand names, IP, artists names, or anything like this", and "briefs and requests are an exception because they are not prompts, but skills should definitely find ways to achieve the same thing as the brand, artist, or IP, without putting that information into the prompt itself."
+- **Elaborate; never change what the brief establishes.** A skill fills in what the request and the series' brief leave unsaid, such as what a moment shows. It never changes a story detail the brief establishes. The owner, 2026-12-05: "Elaborating on story details is precisely what a lot of these skills are for. What you DON'T want to do is change story details that were established int he brief."
 - **Each field in the model's own syntax,** as the skill's endpoint section and the model's prompt rules say: the prompt in the spec's `prompt`, and any other text the endpoint takes, such as a negative or lyrics, in its own setting, named in the spec's `texts` so every report quotes it. A negative stays empty unless something specific must be removed.
 - **Roles.** Every file sent is a reference in the spec, with its `file`, its `field`, the endpoint's key it is sent in, and its `role`, the name the prompt calls it by. Endpoint files group inputs by kind: `references`, what the result should look or sound like; `structure`, what it follows, such as a sketch, a first frame, a last frame, or a source video; and `audio`, sound it must carry. The kind decides the field; the role is always a name.
 - **In order and within the limit:** files go in the order the endpoint section gives, and never more than its source allows.
@@ -90,10 +92,10 @@ From the prompt engine and the Studio Animation Director package, for every vide
 
 ## Style guides
 
-- **What one is:** context the style-guide skill writes from the user's description of a style. The owner, 2026-12-05: it "takes a request from a user which describes the style and the skill translates that into context that can be added to any other prompt request". Skills combine this way to "scale work while maintaining stylistic consistency". Style sheets, colour keys, and the like are the same: "all of this works like the style guide does".
+- **What one is:** context the style-guide skill writes, which holds the house style and lives in spumcake-originals since 2026-12-05, with a series' own additions from the user's description. The owner, 2026-12-05: it "takes a request from a user which describes the style and the skill translates that into context that can be added to any other prompt request". Skills combine this way to "scale work while maintaining stylistic consistency". Style sheets, colour keys, and the like are the same: "all of this works like the style guide does".
 - **Where it is kept:** written in the reply, and sent nowhere on its own. When the owner likes it, they add it to the series' next brief, as anything liked is kept.
 - **Which one:** the guide the request names, otherwise the one the series' brief holds. One guide per prompt.
-- **Its form:** the Kennedy prompt's two look sections, `Style:` and `Lighting & presentation:`, so it slots into any sectioned prompt.
+- **Its form:** the Kennedy prompt's `Style:` section, so it slots into any sectioned prompt. The house guide holds how shapes, proportions, and colour are designed; how light behaves and the lens are the house rendering's, also in spumcake-originals.
 - **Where it goes:** word for word, unchanged, in the template's own `Style:` and `Lighting & presentation:` places, after the subject and before `Constraints:`. Where an endpoint's layout has a fixed place for the look, as the opening of MiniMax H3's `[Shot 1]` does, both sections go there instead, still word for word. It is part of the prompt sent.
 - **One style source per prompt:** a guide replaces a template's own `Style:` and `Lighting & presentation:` words, and any style words elsewhere in it, which each template marks. They are used only when no guide is given.
 - **No double dip:** a guide describes the series' look, not what a reference shows.
@@ -117,9 +119,9 @@ A skill sends each liked artifact the request needs from the series' brief as a 
 
 **The basis, first:**
 - **The prompt engine:** request-runner's `.claude/skills/prompt-engine/SKILL.md` and `templates/prompt-report.md`.
-- **The source notes:** spumcake-originals' `references/source-notes.md`, for Matteo AI's method and the Studio Animation Director package.
+- **The source notes:** spumcake-originals' `.project/documents/references/source-notes.md`, for Matteo AI's method and the Studio Animation Director package.
 - **The Studio Animation Director package:** its `SKILL.md` and `references/direction.md`, `model-adapters.md`, and `package-format.md`, unpacked on the owner's Cold drive under `Downloads/2026-12-03/beta/studio-animation-director/`.
-- **The Jack Kennedy workflow:** the owner's four screenshots in spumcake-originals' `references/jack-kennedy-workflow/`.
+- **The Jack Kennedy workflow:** the owner's four screenshots in spumcake-originals' `.project/documents/references/jack-kennedy-workflow/`.
 
 **The older material,** which fills in craft and rules. The old film skills are cited as they stood at this repository's commit `b789b53`, under `skills/`; a set-aside copy is in `~/Downloads/old-skills/`.
 

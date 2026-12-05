@@ -1,6 +1,6 @@
 # Spumcake-Skills — overview
 
-Approved by the owner on 2026-12-05: "Approve the three overviews."
+Approved by the owner on 2026-12-05: "Approve the three overviews." The house style lines approved the same day: "approve the three overview lines."
 
 Spumcake-Skills is a collection of skills that Claude uses to write prompts for generative endpoints. Each skill turns one request, and the material that comes with it, into a prompt ready to send: a character's reference sheet, a location, a keyframe, a shot. Spumcake-Skills writes the prompt, and request-runner sends it.
 
@@ -30,6 +30,7 @@ Given a request and its inputs, Claude follows the task's skill and writes a pro
 
 - Not pipeline skills: planning a version, writing a diary, or breaking a brief into a request roll live elsewhere.
 - Not Spumcake for Desktop's runtime prompt engine, which is a repository of its own.
+- Not the house style: its style guide, rendering, reference image, and concept artwork are in spumcake-originals.
 
 ## Words we use
 

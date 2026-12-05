@@ -36,7 +36,7 @@ Designs come before frames, and frames before motion. Each step uses only result
 ## What it carries from the basis
 
 - **The prompt engine** (request-runner's `.claude/skills/prompt-engine/SKILL.md`): the single-prompt ask; motion prompts, with action order, start and end states, acting, camera, and continuity, for the footage templates; the standalone anatomy, for the frame templates; a start frame that describes the opening image only; and prose apart from settings, which come from named sources, with anything unsettled marked "verify before routing".
-- **The source notes** (spumcake-originals' `references/source-notes.md`), Matteo AI's method: designs before frames, frames before motion, an explicit handoff between shots, and the ending the user kept carried into the next.
+- **The source notes** (spumcake-originals' `.project/documents/references/source-notes.md`), Matteo AI's method: designs before frames, frames before motion, an explicit handoff between shots, and the ending the user kept carried into the next.
 - **The Studio Animation Director package:** its image-to-video prompts, from the starting read through anticipation, contact, follow-through, and secondary movement to a concrete ending; its shot timeline's split between the edit's length and the request's; its adapter notes, that the endpoint decides durations, inputs, and frame controls, and that with no end frame the ending is directed in prose; and its continuity record. Not carried: its default look, numbered attachments, and design details restated in words.
 
 ## What was measured

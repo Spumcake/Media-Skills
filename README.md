@@ -13,15 +13,17 @@ Spumcake-Skills is a collection of skills that Claude uses to write prompts for 
 
 | Skill | Writes |
 |---|---|
-| [style-guide](skills/style-guide/SKILL.md) | a style guide: a description of a style turned into context that every other skill appends, so all of them hold one look |
 | [character-reference](skills/character-reference/SKILL.md) | a character's references: a first image, a reference video, frames from it, test renders, and the character sheet |
 | [location-reference](skills/location-reference/SKILL.md) | a location's reference images |
 | [prop-reference](skills/prop-reference/SKILL.md) | a prop's reference images |
+| [interpret-artwork](skills/interpret-artwork/SKILL.md) | a liked artwork's moment, staging, light, colour, and mood, as a template a style guide and a rendering are put into |
 | [line-art](skills/line-art/SKILL.md) | line drawings for planning: board and animatic frames |
 | [footage-render](skills/footage-render/SKILL.md) | a piece of footage, from its start frame and an end frame for a camera move, or from references |
 | [voice](skills/voice/SKILL.md) | a voice line |
 | [sound-effects](skills/sound-effects/SKILL.md) | sound effects, with no music |
 | [music](skills/music/SKILL.md) | music alone |
+
+The house style's skills, its style guide, rendering, reference image, and concept artwork, live in Spumcake's private spumcake-originals repository.
 
 ## How they combine
 
