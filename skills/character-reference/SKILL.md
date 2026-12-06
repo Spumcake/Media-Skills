@@ -1,93 +1,74 @@
 ---
 name: character-reference
-description: Write the requests that make a character's reference images by the owner's method - a three-view sheet from the description, a reference video, frames from it, test renders, and the character sheet of three full-body poses and nine expressions - with any style guide in each prompt. Use when the user asks for a character's references or sheet from a description or from images of the character. Not locations or props (location-reference, prop-reference), and not line art for boards (line-art).
+description: Write the request for a character's reference sheet by the YouTube creator's workflow the owner worked through with ChatGPT - three views on a neutral grey studio background (a headless full-body front for the costume, a full-body rear, and a front close-up) with the character's description or reference image, the house style guide from spumcake-originals, and clean studio lighting. Use when the user asks for a character's reference, character sheet, or reference sheet, or to append poses and expressions from a character's test footage to an existing reference. Not locations or props (location-reference, prop-reference), and not line art for boards (line-art).
 ---
 
 # Character reference
 
-The method is the owner's character reference guide of 2026-11-27, which the owner set on 2026-12-05 as the one to follow "for now". In the guide's words, "a single image can't define a character", and "The best way to produce strong references for a single character is to produce a reference video first." Each request is given as much consistent context as it can take.
+A character's reference sheet shows one character three ways on a plain grey background, so every later image of them holds the same identity, proportions, and costume:
+- the costume and body from the front, with no head;
+- the whole character from behind;
+- the face close up.
+
+It is the YouTube creator's workflow that the owner worked through with ChatGPT. The four screenshots of it are in spumcake-originals' `.project/documents/references/jack-kennedy-workflow/`:
+1. Claude is given the animation prompt engine;
+2. it is given the character's description;
+3. it writes the character sheet prompt;
+4. the prompt is pasted into an image generator.
 
 Every prompt follows [prompt roles](../../docs/prompt-roles.md).
 
 ## The request and its inputs
 
-Asked as "produce a character-reference prompt from the following", with:
-- **The character's description,** in the user's words. It goes, word for word, into the first image's `Character:` section and nowhere else, since nothing yet shows the character there, and every later request sends images that do.
-- **A style guide,** when the request names one or the series' brief holds one.
-- **Images of the character the user gives or the brief holds,** such as their own drawing, liked frames, or test renders. Start from the step they reach: a drawing replaces the first image, and liked frames go straight to the test renders. A character who already has images is never drawn again from words alone, since a text-to-image redraw took a character off model.
+- **The character,** as the request gives them, in one of two ways:
+  - **their description in words,** used word for word;
+  - **a reference image, named by its exact path:** for a production's result, its request folder and iteration file, such as `src/prod_nano/interpret-artwork/request_2026-12-05T18-27-18Z/output/it_2026-12-05T18-27-51Z/interpret-artwork.png` in request-runner.
 
-## What it carries from the basis
+  A request that points at an image without its exact path is sent back to say which file.
+- **The look:** the house style guide, word for word, from spumcake-originals' style-guide skill, `/mnt/Hot/Source/src/media-team/src/spumcake-originals/skills/style-guide/SKILL.md`, which is what it is for. A brief or a request's own style is not added.
 
-- **The Jack Kennedy workflow:** the first image is his character-sheet prompt, in its shape: a title, a sheet line, three labelled views (a headless full-body front for the costume, a full-body rear, a front close-up), `Character:` with the description word for word, `Style:` and `Lighting & presentation:` from the style guide, and `Constraints:`.
-- **The prompt engine:** each image prompt is its standalone prompt, as the templates map out, and the reference video holds its motion parts. A start frame describes only the opening image. References are named by what they are, and prose stays apart from the endpoint sections.
-- **The Studio Animation Director package:** the design is settled before anything uses it; several views and expressions belong on a sheet, one image is one moment; continuity anchors (silhouette, proportions, face, hair, costume, colours) are kept by naming them and the reference that shows them.
-- **Matteo AI's method:** designs locked before keyframes.
+## The request
 
-## The steps
+One request: [the sheet template](templates/sheet.md), filled as its "Filling it" says. With a reference image, the image is sent and named by what it is; it is never described again. A character who is an animal takes [the animal sheet template](templates/animal-sheet.md) instead, and has no append mode; the owner, 2026-12-05, on the rider's horse: "It doesn't need character footage or expressions."
 
-Each step uses only results the user has not turned down.
+## Append mode
 
-1. **The first image,** a three-view sheet, text-to-image with Qwen-Image, from [the first image template](templates/first-image.md). State each wanted trait positively, such as `a bare head with no cap`, since a negative cannot remove what a description brings with it.
-2. **The reference video,** in two requests:
-   - **Its opening frame,** an edit with Qwen-Image Edit 2511 from [the opening frame template](templates/opening-frame.md): the whole three-view sheet goes in, and one full-body, front-facing figure comes out. The sheet is not cut up for this. Its front view is headless by design, and its only full-body view with a head is from behind, so a cut-out would leave the video model to invent the face, the very drift the method exists to stop. The edit takes the face from the close-up and the body and costume from the two full-body views.
-   - **The video,** image-to-video with MiniMax H3, from [the reference video template](templates/reference-video.md): a character study from the opening frame, giving "form, shape, proportion, props, color, texture, and personality" in the guide's words. It turns the character round, moves them, and shows expressions and gestures, and never describes what the opening frame shows.
-3. **The frames,** a tool step, not a request:
+Once a character has test footage, from character-footage, their reference is appended, so it shows how they behave as well as how they look. The owner, 2026-12-05: "the character-reference skill should have an append mode, which appends character personality details unto an existing image." Each part is its own request, and the existing reference is never redrawn. The owner: "I would have wanted you to do three body poses as its own image, then the nine facial expressions as their own image - and then for you to stitch them together manually."
+
+1. **Three body poses,** one request, from [part 1](templates/append-poses.md).
+2. **Nine facial expressions,** one request, from [part 2](templates/append-expressions.md).
+3. **The stitch,** a tool step, not a request. The existing reference goes on top, unchanged, then the poses, then the expressions, each scaled to the reference's width:
 
    ```sh
-   mkdir -p <frames folder>
-   ffmpeg -i <reference video> -vf fps=2 <frames folder>/frame-%03d.png
+   python3 -c "import sys; from PIL import Image; ims=[Image.open(f).convert('RGB') for f in sys.argv[2:]]; w=ims[0].width; ims=[i.resize((w, round(i.height*w/i.width))) for i in ims]; out=Image.new('RGB', (w, sum(i.height for i in ims))); y=0
+for i in ims: out.paste(i, (0, y)); y+=i.height
+out.save(sys.argv[1])" <stitched.png> <reference> <poses> <expressions>
    ```
 
-   The folder is outside any repository; request-runner files a copy of each frame sent. Keep frames that show the character in different ways, such as front, side, back, and three-quarter views and clear expressions, and none blurred or cut off. Name each kept frame by what it is, such as "Mira's side view"; that name is its role in every later request.
-4. **Test renders,** edits with Qwen-Image Edit 2511, from [the test render template](templates/test-render.md), two to four of them, so the sheet shows the character posing and behaving as they should. Each sends up to three frames and shows one pose or action the character would take, from the user's request or their description.
-5. **The sheet,** an edit with Qwen-Image Edit 2511, from [the sheet template](templates/sheet.md), the guide's working prompt: three full-body poses and nine expressions, twelve panels, the most a sheet holds. It sends at most three references, the frames and test renders that matter most, with at least one of each, and the reply says which were left out. Its prompt never repeats the description.
+   It is saved in the production as `<task>/stitch_<UTC time>/`, with the stitched image and `stitch.json`, which lists each source by its exact path and says what the image is for. The stitched image is the character's reference from then on; the owner, 2026-12-05: "creating start frames using the new references we've built".
 
-## Endpoints
+Both requests send the existing reference first, then the chosen frames, each named by its exact path, as every input is. Both parts sit on the reference's grey background, with no text. The owner, 2026-12-05, on the first keeper's: "I do not think the text is useful" and "the expressions should have the same gray background".
 
-Read from the sources named, never from memory.
+## Endpoint
 
-**Qwen-Image,** the first image. Source: qwen-image-workflows' `endpoints/qwen-image-fal-text-to-image.endpoint.json`, with its rules in `prompt-skills/qwen-image-text.md`.
-- `model`: `fal-ai/qwen-image`.
-- **Fields:** `prompt`, required; `negative_prompt`, left out.
-- **Inputs:** none.
-- **Settings:** `image_size` `{"width": 1664, "height": 928}`, 16:9, for three views side by side; the source's fixed arguments, `num_inference_steps` 50, `guidance_scale` 4.0, `acceleration` `"none"`, `num_images` 1, `output_format` `"png"`, `enable_safety_checker` true; `seed` only to repeat a result. Qwen's `Ultra HD, 4K, cinematic composition` suffix is left out unless the look is filmic.
+**Seedream 5.5 on fal, for every character reference,** as the owner set on 2026-12-05: "All character references need to go through seedream 5.5". With a reference image, its edit endpoint: Source: [endpoints/seedream-5.5-edit.openapi.json](endpoints/seedream-5.5-edit.openapi.json).
+- `model`: `bytedance/seedream/v5.5/edit`.
+- `prompt`: required. The schema has no negative and no seed.
+- **Inputs:** `image_urls`, the reference image.
+- **Settings:** `image_size` `{"width": 1536, "height": 864}`, for three views side by side; `num_images` 1; `output_format` `"png"`; `enable_safety_checker` true; `price_per_request` 0.03.
 - `returns`: `image`.
 
-**Qwen-Image Edit 2511,** the opening frame, the test renders, and the sheet. Source: qwen-image-workflows' `endpoints/qwen-image-fal-edit.endpoint.json`, with its rules in `prompt-skills/qwen-image-edit.md`.
-- `model`: `fal-ai/qwen-image-edit-2511`.
-- **Fields:** `prompt`, required; `negative_prompt`, left out.
-- **Inputs:** `image_urls`, a list of one to three images, at most three.
-- **Settings:** `image_size` `{"width": 1664, "height": 928}` for the opening frame, which sets the video's shape; `{"width": 1140, "height": 1472}` for a test render; `{"width": 1584, "height": 1056}`, the source's default, for the sheet. The fixed arguments: `num_inference_steps` 40, `guidance_scale` 4.0, `acceleration` `"none"`, `num_images` 1, `output_format` `"png"`, `enable_safety_checker` true.
-- `returns`: `image`.
-
-**MiniMax H3 image-to-video,** the reference video. Source: minimax-h3-workflows' `endpoints/minimax-h3-fal-image-to-video.endpoint.json`, with its rules in `prompt-skills/minimax-h3-fal-video.md`.
-- `model`: `minimax/h3/image-to-video`.
-- **Fields:** `prompt`, required, in English, in H3's layout; there is no negative.
-- **Inputs:** the opening frame in `image_url`, one file; `end_image_url` and `target_audio_url` are not sent.
-- **Settings:** `duration` 5 to 15, send 10; `resolution` `"768P"`, or `"480P"` for a draft; the fixed arguments `prompt_expansion_mode` `"disabled"`, `enable_safety_checker` true, `sync_mode` false. There is no size: the clip takes the opening frame's shape.
-- `returns`: `video`.
-
-## Style guide and brief artifacts
-
-- **A style guide** fills the `Style:` and `Lighting & presentation:` sections of every image template, word for word, and opens `[Shot 1]` in the reference video. It replaces each template's own style words, the owner's CG words, which are used only when no guide is given.
-- **Liked images of the character in the brief** are sent as references, named by what they are. A liked sheet is the character's reference for every other skill.
+A character given only in words, with no image to send, uses `bytedance/seedream/v5.5/text-to-image`, with the same settings.
 
 ## The spec
 
-The sheet's, with two frames and one test render:
-
 ```json
 {"production": "nano", "skill": "character-reference",
- "endpoint": {"kind": "fal", "model": "fal-ai/qwen-image-edit-2511", "returns": "image",
-              "settings": {"image_size": {"width": 1584, "height": 1056}, "num_inference_steps": 40,
-                           "guidance_scale": 4.0, "acceleration": "none", "num_images": 1,
-                           "output_format": "png", "enable_safety_checker": true}},
+ "endpoint": {"kind": "fal", "model": "bytedance/seedream/v5.5/edit", "returns": "image", "price_per_request": 0.03,
+              "settings": {"image_size": {"width": 1536, "height": 864},
+                           "num_images": 1, "output_format": "png", "enable_safety_checker": true}},
  "prompt": "<the sheet template, filled>",
  "references": [
-  {"file": "<frames folder>/frame-003.png", "role": "Mira's front view", "field": "image_urls"},
-  {"file": "<frames folder>/frame-009.png", "role": "Mira's side view", "field": "image_urls"},
-  {"file": "character-reference/request_<UTC time>/output/it_<UTC time>/character-reference.png",
-   "role": "Mira's test render at the counter", "field": "image_urls"}]}
+  {"file": "interpret-artwork/request_2026-12-05T18-27-18Z/output/it_2026-12-05T18-27-51Z/interpret-artwork.png",
+   "role": "the house-style still of the rider at the door", "field": "image_urls"}]}
 ```
-
-Each spec passes `request.py plan` with no warning about an unnamed reference before it is handed over.

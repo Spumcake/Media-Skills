@@ -9,7 +9,7 @@ The prompt is the prompt engine's motion prompt, as in [the footage template](fo
 H3 Max has no fixed layout. Its one fixed syntax counts each reference: its source says to refer to each "by their modality and order in the reference lists". So each reference is introduced once with its count, then called by its role everywhere else, as [prompt roles](../../../docs/prompt-roles.md#references) keeps an endpoint's counting syntax.
 
 ```text
-{{introductions}} {{opening}} {{keep}} {{motion}} {{ranges}} {{camera}} {{ending}}{{final}}
+{{introductions}} {{opening}} {{keep}} {{motion}} {{ranges}} {{camera}} {{ending}}{{final}}{{sounds}}
 
 {{style}}
 ```
@@ -26,6 +26,7 @@ With no style guide, `{{style}}` is `Keep the look of {{a reference}}.`
 - `{{camera}}`: one sentence, such as `The camera stays still for the whole shot.`
 - `{{ending}}`: the ending composition; with an end frame, `The footage ends exactly on the end frame.`
 - `{{final}}`: for a final render only, ` Each frame crisp, with no motion blur and no smear.`
+- `{{sounds}}`: H3 Max makes the footage's sound too, so ` Its sound is `, then the ambience and the sounds of the action, as [the footage template](footage.md)'s `{{sounds}}` takes them, and ` with no music.` unless the user asks for a score.
 - `{{style}}`: the style guide, word for word.
 
 ## The references

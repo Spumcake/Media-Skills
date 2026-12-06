@@ -51,10 +51,10 @@ A skill ends by handing request-runner a spec, a JSON file written outside any r
 
 ```json
 {"production": "nano", "skill": "character-reference",
- "endpoint": {"kind": "fal", "model": "fal-ai/qwen-image-edit-2511", "returns": "image",
-              "settings": {"image_size": {"width": 1584, "height": 1056}, "num_images": 1}},
+ "endpoint": {"kind": "fal", "model": "openai/gpt-image-2.6/sunburst/edit", "returns": "image",
+              "settings": {"image_size": {"width": 1680, "height": 960}, "quality": "high", "num_images": 1}},
  "prompt": "the prompt, exactly as it will be sent",
- "references": [{"file": "/path/to/front-view.png", "role": "the keeper's front view", "field": "image_urls"}]}
+ "references": [{"file": "/path/to/frame-003.png", "role": "the keeper's front view", "field": "image_urls"}]}
 ```
 
 - **`production`:** the series' codename, or `nano` for a test; **`skill`:** the task.
@@ -64,6 +64,6 @@ A skill ends by handing request-runner a spec, a JSON file written outside any r
 - **`references`,** in the order sent, each with its `file`, relative to the production or absolute; its `role`, the name the prompt calls it by; and its `field`, the endpoint's key.
 - **`texts`,** optional: setting keys whose values are texts sent, such as `["lyrics"]`, quoted in every report.
 
-Each spec passes `python3 <request-runner>/request.py plan <spec>`, which sends nothing, with no warning about an unnamed reference. A send waits for the owner's yes to its cost; a skill never sends, retries, or records.
+Each spec passes `python3 <request-runner>/request.py plan <spec>`, which sends nothing, with no warning about an unnamed reference, except where a template is the owner's own prompt word for word and names no file, as character-reference's test renders and sheet are. A send waits for the owner's yes to its cost; a skill never sends, retries, or records.
 
 A skill that writes context rather than a request, as interpret-artwork does, has no endpoint section and no spec.

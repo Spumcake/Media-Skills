@@ -1,6 +1,6 @@
 # End frame
 
-Qwen-Image Edit 2511: `fal-ai/qwen-image-edit-2511`, `image_size` the start frame's. One to three references in `image_urls`: the start frame first, then the references that show the characters.
+Seedream 5.5 edit: `bytedance/seedream/v5.5/edit`, `image_size` the start frame's. At most 10 references in `image_urls`: the start frame first, then the references that show the characters.
 
 Only for a camera move, and only when the ending composition must be exact: the footage's last frame, once the move is done. Otherwise the footage prompt directs its ending in prose. It follows [the start frame](start-frame.md)'s anatomy, with the ending composition in place of the opening.
 

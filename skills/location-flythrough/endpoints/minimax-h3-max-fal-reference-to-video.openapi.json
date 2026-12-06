@@ -1,0 +1,679 @@
+{
+ "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/reference-to-video",
+ "documentation": "https://fal.ai/models/minimax/h3-max/reference-to-video/api",
+ "read": "2026-12-05",
+ "note": "fal's published OpenAPI schema for this endpoint, saved unchanged under \"schema\". Read only; nothing was sent to the model.",
+ "schema": {
+  "openapi": "3.1.0",
+  "info": {
+   "title": "Queue OpenAPI for minimax/h3-max/reference-to-video",
+   "version": "1.0.0",
+   "description": "The OpenAPI schema for the minimax/h3-max/reference-to-video queue.",
+   "x-fal-metadata": {
+    "endpointId": "minimax/h3-max/reference-to-video",
+    "category": "image-to-video",
+    "thumbnailUrl": "https://v3b.fal.media/files/b/0aa84d7e/Weqd1RIL2EmDlzxnkQzCq.jpg",
+    "playgroundUrl": "https://fal.ai/models/minimax/h3-max/reference-to-video",
+    "documentationUrl": "https://fal.ai/models/minimax/h3-max/reference-to-video/api",
+    "about": "Reference To Video Turbo"
+   }
+  },
+  "components": {
+   "securitySchemes": {
+    "apiKeyAuth": {
+     "type": "apiKey",
+     "in": "header",
+     "name": "Authorization",
+     "description": "Fal Key"
+    }
+   },
+   "schemas": {
+    "QueueStatus": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "IN_QUEUE",
+        "IN_PROGRESS",
+        "COMPLETED"
+       ]
+      },
+      "request_id": {
+       "type": "string",
+       "description": "The request id."
+      },
+      "response_url": {
+       "type": "string",
+       "description": "The response url."
+      },
+      "status_url": {
+       "type": "string",
+       "description": "The status url."
+      },
+      "cancel_url": {
+       "type": "string",
+       "description": "The cancel url."
+      },
+      "logs": {
+       "type": "object",
+       "description": "The logs.",
+       "additionalProperties": true
+      },
+      "metrics": {
+       "type": "object",
+       "description": "The metrics.",
+       "additionalProperties": true
+      },
+      "queue_position": {
+       "type": "integer",
+       "description": "The queue position."
+      }
+     },
+     "required": [
+      "status",
+      "request_id"
+     ]
+    },
+    "H3MaxReferenceToVideoInput": {
+     "properties": {
+      "resolution": {
+       "default": "768P",
+       "enum": [
+        "480P",
+        "768P",
+        "1080P"
+       ],
+       "type": "string",
+       "description": "The native generation resolution, or 1080P latent refinement from a native 768P source.",
+       "title": "Resolution"
+      },
+      "reference_conditions": {
+       "items": {
+        "$ref": "#/components/schemas/ReferenceCondition"
+       },
+       "type": "array",
+       "description": "Ordered reference list; cross-modality order is semantic and is preserved end-to-end. Do not combine with reference_*_urls.",
+       "maxItems": 12,
+       "title": "Reference Conditions"
+      },
+      "end_image_url": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End Image URL",
+       "description": "Optional URL of the image to use as the last frame. The video ends exactly on this image."
+      },
+      "middle_frame_time": {
+       "anyOf": [
+        {
+         "exclusiveMaximum": 15,
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        2.5
+       ],
+       "title": "Time (seconds)",
+       "description": "Target time for the middle image, in seconds from the start. Rounded to the nearest frame at 24 fps; it must fall strictly between the first and last frames of the requested duration. Requires middle_image_url."
+      },
+      "prompt_expansion_mode": {
+       "default": "balanced",
+       "type": "string",
+       "examples": [
+        "disabled",
+        "balanced",
+        "quality"
+       ],
+       "description": "How much effort to spend rewriting the prompt before generation. 'disabled' skips prompt expansion. 'balanced' returns in about a second. 'quality' spends up to ~30s on a richer prompt.",
+       "title": "Prompt Expansion Mode"
+      },
+      "seed": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Seed",
+       "description": "Random seed. A random seed is selected when omitted."
+      },
+      "middle_image_url": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Middle Image",
+       "description": "Optional image to guide the video at middle_frame_time. Requires start and end images and native 480P or 768P resolution."
+      },
+      "target_audio_url": {
+       "anyOf": [
+        {
+         "pattern": "\\S",
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Target Audio URL",
+       "description": "Optional URL of an audio clip at least 2 seconds long (maximum 15 MB) to pin to the generated soundtrack. Cannot be combined with reference audio. Longer clips are trimmed to the generated video's length, keeping the beginning; shorter clips are padded with silence. The clip is resampled to 32 kHz stereo and replaces the output soundtrack without changing playback speed. Accepts an HTTP(S) URL or a base64 data URI."
+      },
+      "reference_image_urls": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "examples": [
+        [
+         "https://storage.googleapis.com/falserverless/example_inputs/hailuo23/pro_i2v_in.jpg"
+        ]
+       ],
+       "description": "URLs of subject/style reference images, referenced in the prompt as Image 1, Image 2, and so on. Reference images, videos, and audio clips must add up to at most 12 files.",
+       "maxItems": 9,
+       "title": "Reference Image URLs"
+      },
+      "reference_audio_urls": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array",
+       "description": "URLs of reference audio clips (2-15 seconds each, combined duration at most 15 seconds), referenced in the prompt as Audio 1, Audio 2, and so on. Images, videos, and audio can be provided individually or together. Reference images, videos, and audio clips must add up to at most 12 files.",
+       "maxItems": 3,
+       "title": "Reference Audio URLs"
+      },
+      "enable_safety_checker": {
+       "default": true,
+       "type": "boolean",
+       "description": "If set to true, the safety checker will be enabled.",
+       "title": "Enable Safety Checker"
+      },
+      "reference_video_urls": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array",
+       "description": "URLs of motion/reference video clips (2-15 seconds each, combined duration at most 15 seconds), referenced in the prompt as Video 1, Video 2, and so on. Reference images, videos, and audio clips must add up to at most 12 files.",
+       "maxItems": 3,
+       "title": "Reference Video URLs"
+      },
+      "duration": {
+       "default": 5,
+       "type": "number",
+       "minimum": 0.92,
+       "description": "Video length in seconds. The output can run up to about 0.7 s longer than requested. Use at least 2 s with target_audio_url.",
+       "title": "Duration",
+       "maximum": 15
+      },
+      "prompt": {
+       "maxLength": 50000,
+       "type": "string",
+       "examples": [
+        "Image 1 is the female protagonist. Image 2 is her small dog. Keep the woman and dog consistent with their respective reference images while they walk together through a sunlit garden."
+       ],
+       "minLength": 1,
+       "title": "Prompt",
+       "description": "Text prompt for video generation. Refer to reference assets by their modality and order in the reference lists: Image 1, Image 2, Video 1, Audio 1, and so on."
+      },
+      "aspect_ratio": {
+       "default": "adaptive",
+       "enum": [
+        "adaptive",
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+       ],
+       "type": "string",
+       "description": "The aspect ratio of the generated video.",
+       "title": "Aspect Ratio"
+      },
+      "sync_mode": {
+       "default": false,
+       "type": "boolean",
+       "description": "Return the generated video as base64 instead of a CDN URL.",
+       "title": "Sync Mode"
+      },
+      "image_url": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Start Image URL",
+       "description": "Optional URL of the image to use as the first frame. The video opens exactly on this image while the references keep the subjects consistent; the output canvas follows this image."
+      }
+     },
+     "type": "object",
+     "title": "TurboReferenceToVideoHailuo03Input",
+     "x-fal-order-properties": [
+      "prompt",
+      "reference_image_urls",
+      "reference_video_urls",
+      "reference_audio_urls",
+      "image_url",
+      "middle_image_url",
+      "middle_frame_time",
+      "end_image_url",
+      "target_audio_url",
+      "duration",
+      "resolution",
+      "seed",
+      "enable_safety_checker",
+      "sync_mode",
+      "prompt_expansion_mode",
+      "aspect_ratio",
+      "reference_conditions"
+     ],
+     "required": [
+      "prompt",
+      "prompt_expansion_mode"
+     ]
+    },
+    "H3MaxReferenceToVideoOutput": {
+     "properties": {
+      "expanded_prompt": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Expanded Prompt",
+       "description": "The prompt after expansion, as sent to the model. Null when prompt expansion was disabled, left the prompt unchanged, or was performed internally by MiniMax's hosted API."
+      },
+      "seed": {
+       "type": "integer",
+       "description": "Base seed for reproducing the generation.",
+       "title": "Seed"
+      },
+      "timings": {
+       "anyOf": [
+        {
+         "additionalProperties": {
+          "type": "number"
+         },
+         "type": "object"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Timings",
+       "description": "Timing breakdown in seconds. 'inference' is the DiT denoising time on the GPU backend. Null on routes that do not report backend timings."
+      },
+      "reference_tokens": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Reference Tokens",
+       "description": "Packed reference conditioner rows encoded for this request (images, videos, keyframes, and audio). The first 4096 rows are included in the clip price."
+      },
+      "video": {
+       "$ref": "#/components/schemas/File",
+       "description": "The generated video"
+      }
+     },
+     "type": "object",
+     "title": "TurboReferenceToVideoHailuo03Output",
+     "x-fal-order-properties": [
+      "video",
+      "expanded_prompt",
+      "seed",
+      "reference_tokens",
+      "timings"
+     ],
+     "required": [
+      "video",
+      "seed"
+     ]
+    },
+    "ReferenceCondition": {
+     "properties": {
+      "url": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Url",
+       "description": "URL of the reference media."
+      },
+      "type": {
+       "enum": [
+        "image",
+        "video",
+        "audio"
+       ],
+       "type": "string",
+       "description": "Reference modality. Cross-modality list order is semantic.",
+       "title": "Type"
+      }
+     },
+     "type": "object",
+     "description": "One ordered Ref2VA media condition.",
+     "x-fal-order-properties": [
+      "type",
+      "url"
+     ],
+     "title": "ReferenceCondition",
+     "required": [
+      "type",
+      "url"
+     ]
+    },
+    "File": {
+     "properties": {
+      "url": {
+       "type": "string",
+       "description": "The URL where the file can be downloaded from.",
+       "title": "Url"
+      },
+      "content_type": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "image/png"
+       ],
+       "title": "Content Type",
+       "description": "The mime type of the file."
+      },
+      "file_name": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "z9RV14K95DvU.png"
+       ],
+       "title": "File Name",
+       "description": "The name of the file. It will be auto-generated if not provided."
+      },
+      "file_size": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        4404019
+       ],
+       "title": "File Size",
+       "description": "The size of the file in bytes."
+      }
+     },
+     "type": "object",
+     "title": "File",
+     "x-fal-order-properties": [
+      "url",
+      "content_type",
+      "file_name",
+      "file_size"
+     ],
+     "required": [
+      "url"
+     ]
+    }
+   }
+  },
+  "paths": {
+   "/minimax/h3-max/reference-to-video/requests/{request_id}/status": {
+    "get": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      },
+      {
+       "name": "logs",
+       "in": "query",
+       "required": false,
+       "schema": {
+        "type": "number",
+        "description": "Whether to include logs (`1`) in the response or not (`0`)."
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "The request status.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/QueueStatus"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/minimax/h3-max/reference-to-video/requests/{request_id}/cancel": {
+    "put": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "The request was in the queue. fal removed it from the queue.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "OK"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "OK"
+         }
+        }
+       }
+      },
+      "202": {
+       "description": "The request is in progress. fal sent a cancellation signal to the runner.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "CANCELLATION_REQUESTED"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "CANCELLATION_REQUESTED"
+         }
+        }
+       }
+      },
+      "400": {
+       "description": "The request is already complete.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "ALREADY_COMPLETED"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "ALREADY_COMPLETED"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "The request was not found, or you do not have access to it.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "type": "object",
+          "required": [
+           "status"
+          ],
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "NOT_FOUND"
+            ],
+            "description": "The result of the cancel request."
+           }
+          }
+         },
+         "example": {
+          "status": "NOT_FOUND"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/minimax/h3-max/reference-to-video": {
+    "post": {
+     "requestBody": {
+      "required": true,
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/H3MaxReferenceToVideoInput"
+        }
+       }
+      }
+     },
+     "responses": {
+      "200": {
+       "description": "The request status.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/QueueStatus"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/minimax/h3-max/reference-to-video/requests/{request_id}": {
+    "get": {
+     "parameters": [
+      {
+       "name": "request_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "string",
+        "description": "Request ID"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "Result of the request.",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/H3MaxReferenceToVideoOutput"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "servers": [
+   {
+    "url": "https://queue.fal.run"
+   }
+  ],
+  "security": [
+   {
+    "apiKeyAuth": []
+   }
+  ]
+ }
+}

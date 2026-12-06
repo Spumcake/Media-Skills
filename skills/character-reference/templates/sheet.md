@@ -1,45 +1,32 @@
-# Character sheet
+# Character reference sheet
 
-Qwen-Image Edit 2511, `image_size` `{"width": 1584, "height": 1056}`. At most three references in `image_urls`: the frames and test renders that matter most, at least one of each.
+The YouTube creator's character reference sheet prompt, which the owner worked through with ChatGPT: three views of one character on a neutral grey studio background. Its words are kept, and only its slots change. Its style, which named a studio, is the house style guide instead.
 
-The body is the owner's working prompt, from their character reference guide of 2026-11-27, line 30, in their words, "propostions" included. The only words added are the `References:` line, which names the files, and the `Constraints:` line, the success condition.
-
-## Prompt, with a style guide
-
-The owner's style words are left out, and the guide's two sections take their place.
+Title, in the reply only, not sent:
 
 ```text
-References: {{frames}} {{frames_are}} of the character's reference video, and {{renders}} {{renders_are}} of the character, for everything about the character.
-create pre-production character render. three different full body poses and nine radically different facial expressions. preserve the exact original stylized propostions, silhouette, facial structure, hair outline, clothing shape, and accessory placement. background is white.
-Style: {{style}}
-Lighting & presentation: {{lighting}}
-Constraints: One character, the same in all twelve panels. No extra figures, no background environment.
+CHARACTER SHEET: {{name}}, {{outfit}}
 ```
 
-## Prompt, with no style guide
-
-The owner's prompt as written, between the same two lines.
+## Prompt
 
 ```text
-References: {{frames}} {{frames_are}} of the character's reference video, and {{renders}} {{renders_are}} of the character, for everything about the character.
-create pre-production CG character render. three different full body poses and nine radically different facial expressions. use smooth, sculpted forms. preserve the exact original stylized propostions, silhouette, facial structure, hair outline, clothing shape, and accessory placement. The forms have to make sense in 3D space and must seem like an actual 3D model. use soft, mostly neutral studio lighting with a subtle cool color bias. background is white. no shading on eyes. no aggressive post-processing, bloom, or effects. no isolated hair strands.
-Constraints: One character, the same in all twelve panels. No extra figures, no background environment.
+Character reference sheet — three views on a neutral grey studio background, arranged left to right:
+[VIEW 1 — FULL BODY, FRONT, HEADLESS] Full-body front-facing view of this character's costume and body, standing straight-on, arms slightly away from the sides. Full body visible from neck to feet — no head, the costume shown as if worn on an invisible/absent head. Focus on how {{costume}} sit, layer and fit.
+[VIEW 2 — FULL BODY, REAR] Full-body rear view of the same character, directly from behind, standing in the same neutral pose. Full body visible head to feet, including the back of the head, and the rear of every garment.{{rear_detail}}
+[VIEW 3 — FRONT CLOSE-UP] Head-and-shoulders extreme close-up, straight-on front view. Sharp, detailed focus on facial features, expression range and soft subsurface skin with fine stylised texture.
+Character: {{character}}
+{{style}}
+Lighting & presentation: Clean, even studio lighting — soft key light from the upper left, gentle fill from the right. Consistent character identity, proportions, and costume details across all three views. Even, neutral grey seamless backdrop.
+Constraints: No text, no watermarks, no extra figures, no background environment.
 ```
-
-Its style words, left out when a guide is given: "CG", "use smooth, sculpted forms.", "The forms have to make sense in 3D space and must seem like an actual 3D model.", "use soft, mostly neutral studio lighting with a subtle cool color bias.", "no shading on eyes.", "no aggressive post-processing, bloom, or effects.", and "no isolated hair strands."
 
 ## Filling it
 
-- `{{frames}}`: each frame's role, joined with commas and "and"; `{{frames_are}}`: `are frames`, or `is a frame` for one.
-- `{{renders}}`: each test render's role, the same way; `{{renders_are}}`: `are test renders`, or `is a test render` for one.
-- `{{style}}`, `{{lighting}}`: the words after `Style:` and `Lighting & presentation:` in the style guide, so its two lines appear whole, word for word.
-
-Nothing else: the description, and anything the references show, stay out.
-
-## How it maps to the standalone prompt
-
-- **Named asset bindings:** `References:`.
-- **Output, composition, and action:** the owner's first two sentences.
-- **Subject and visible state:** the owner's "preserve" sentence, pointing at the references.
-- **Style:** `Style:` and `Lighting & presentation:`, or the owner's own style words.
-- **Constraints, and the success condition:** `Constraints:`.
+- `{{name}}`, `{{outfit}}`: for the title only. The character's name, and a few words for what they wear.
+- `{{style}}`: the house style guide's `Style:` section, word for word, from spumcake-originals' style-guide skill, `/mnt/Hot/Source/src/media-team/src/spumcake-originals/skills/style-guide/SKILL.md`. Nothing else about the look is written: not a style from the brief, the request, or the creator's prompt.
+- `{{costume}}`: the costume's main pieces, such as `the long dress and the shawl`.
+- `{{rear_detail}}`: optional, one short sentence for anything only the back shows, such as ` The braid hangs down the back.`
+- `{{character}}`, by what the request gives:
+  - **The character's description in words:** the description, word for word.
+  - **A reference image, named by its exact path in the request:** the character as that image shows them, named by what the image is and where in it they are, such as `the keeper, the woman on the left in the house-style still of the rider at the door, as that image shows her.` Nothing the image shows is described again.

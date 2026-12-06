@@ -1,83 +1,58 @@
 ---
 name: location-reference
-description: Write the requests that make a place's reference images - its main view, from a description or from references in the brief; its grey form, coloured form, and texture passes; the place in a mood or a time of day; and a relight of a liked image of it - with any style guide appended. Use when the user asks for a location, a set, a place's look, or the place at another time or in another light. Not characters or props (character-reference, prop-reference), and not board frames or layout drawings (line-art).
+description: Write the request for a place's location reference sheet - several views of one place in one image, its exterior and its interior together, so it stays spatially consistent - built on the series' one source image, named by its exact path, with the rest of the place described in words and no staging, with the house style guide from spumcake-originals, on Seedream 5.5. Use when the user asks for a location, a set, a place's reference, or a film's locations, or to stitch a place's flythrough frames into a more consistent reference. Not characters or props (character-reference, prop-reference), and not board frames (line-art).
 ---
 
 # Location reference
 
-A place's references fix what it is: its layout, its objects, and its surfaces, so every later image of it, a board frame's place or a piece of footage's set, is the same place. A good reference shows only the place, with nobody in it, and holds what its inputs hold. A failed one adds objects, lets a figure in, or carries a mood into a pass meant to be neutral.
+A location reference fixes a place, so every later image of it is the same place: the same doors, windows, walls, and objects in the same spots, inside and out. The owner, 2026-12-05: "A location reference has to have multiple views, showing the interior and exterior within the same image, so it is spatially consistent."
+
+One image is the single source of truth for every location; the rest of each place is described in words. The owner, 2026-12-05: "You're treating the stills as canonical, which they aren't. The only things that are canonical are the references. The stills aren't references. They are TESTS. We are making the references now. My advice to you is to start with just ONE image - this one, and let it be the single source of truth for every location - and describe the rest of the locations necessary using semantics of what you know about the world based on what you can learn from the other images and concept artwork, but do NOT convey staging information because we will need to build new staging references based on whatever location reference is made."
 
 Every prompt follows [prompt roles](../../docs/prompt-roles.md).
 
 ## The request and its inputs
 
-- **The place's description,** in the user's words. It goes, as written, into the main view's prompt and nowhere else: every later request sends an image that shows it.
-- **References in the brief or from the user,** such as their drawing, photographs of real places, or a liked image of the place. When they exist, the main view is made from them, never from words alone. A board frame of the shot the place is for may be sent for its framing only: the prompt says to match its camera and not to draw its characters.
-- **A style guide,** when the request names one or the series' brief holds one. Read the brief, `codename_<name>/brief_premise.md` in spumcake-originals, first.
+- **The place,** as the request names it.
+- **The one source image,** the same for every location of the series, named by its exact path: for a production's result, its request folder and iteration file, such as `src/prod_nano/interpret-artwork/request_2026-12-05T18-27-18Z/output/it_2026-12-05T18-27-51Z/interpret-artwork.png` in request-runner. A request that points at an image without its exact path is sent back to say which file. Once a place has a reference stitched from its flythrough, that stitch is the one source image for every other location; the owner, 2026-12-05: "The village needs to be constructed from the new reference." An older sheet is never sent once it is replaced.
+- **What is known of each place** from the other images and the concept artwork, described as what the place is, never as staging: no one in it, no action, no moment.
+- **The look:** the house style guide, word for word, from spumcake-originals' style-guide skill, `/mnt/Hot/Source/src/media-team/src/spumcake-originals/skills/style-guide/SKILL.md`. A brief or a request's own style is not added.
 
-## What it carries from the basis
+## The request
 
-- **The prompt engine:** asked as "produce a location-reference prompt from the following". Each prompt is standalone, in the engine's anatomy: the output, the place, its composition and stillness, the look, each reference bound by its role and what to take from it, the constraints, and what success is. Prose stays apart from the endpoint section's settings.
-- **The Studio Animation Director package:** a location's master view is settled before any frame uses it, fixing its layout, landmarks, paths, and prop positions, with later views and states, such as a time of day or a window opening, recorded against that same place. Its low-poly look is not carried.
-- **Matteo AI's method:** designs before keyframes. The main view and its passes come before line-art's frames and footage-render's frames place anyone in them.
-- **The Jack Kennedy workflow:** each prompt in sections, a sheet line, `Place:` in place of `Character:`, then `Style:`, `Lighting & presentation:`, and `Constraints:`, with a title kept in the reply. The description goes in word for word only while nothing attached shows the place.
+One request per location: [the sheet template](templates/sheet.md), filled as its "Filling it" says. Only the one source image is sent.
 
-## The steps
+## From the flythrough
 
-Each step uses only results the user has not turned down, and sends each image as it is, never blurred, shrunk, or softened to reduce detail (2026-11-11).
+Once a place has a flythrough, from location-flythrough, the frames the owner chooses from it become a more consistent reference. The owner, 2026-12-05: "find a way to stitch together the final zip file (location) such that it provides a better more consistent location reference." The frames come from one continuous shot, so they already agree with each other; no model redraws them, so nothing drifts. This is a tool step, not a request. The frames are stitched as they are, three to a row, at the largest frame's size, from the inside out: the inside first, then each view further away. The owner, 2026-12-05: "Place the interior images at the top, starting from interior to further away - that way I feel it reads better."
 
-1. **The main view,** text-to-image with Qwen-Image from the description, or an edit with Qwen-Image Edit 2511 from the references: the place alone, with the floor or ground drawn whole where figures will stand.
-2. **The neutral passes,** each an edit of the main view alone, so form, surfaces, and light can be judged apart: a **grey form** pass for the shapes; a **coloured form** pass, each object one flat colour, chosen once for the place and named the same in every view, or they drift; and a **texture** pass, the surface reference. A pass that keeps a mood or a time of day is made again.
-3. **A mood or a time of day,** an edit of the texture pass alone, or of the main view when there is no pass: the place in the mood's light, keeping its own colours. Short: what to make, how it is painted, and the light; a block of lighting instructions made the model render every form.
-4. **A relight,** an edit of one liked image of the place alone, when two images must cut together: everything kept exactly, only the light changed.
+```sh
+python3 -c "import sys; from PIL import Image; ims=[Image.open(f).convert('RGB') for f in sys.argv[2:]]; w,h=max(i.size for i in ims); out=Image.new('RGB', (w*3, h*-(-len(ims)//3))); [out.paste(i.resize((w, h)), (k%3*w, k//3*h)) for k,i in enumerate(ims)]; out.save(sys.argv[1])" <stitched.png> <frame> ...
+```
 
-## Templates
+It is saved in the production as `location-reference/stitch_<UTC time>/`, with the stitched image and `stitch.json`, which lists each frame by its exact path and what it shows, and says what the image is for. The stitched image is the place's reference from then on. Places that join, such as a hall and the village below it, share one stitched reference: a later flythrough's frames replace the views they show again, and the earlier frames are kept for the rest, in the same order. The owner, 2026-12-05, on the hall and the village: "we keep the bottom three images from the initial reference, and we use the new images for the exterior and village shots."
 
-One per step: [main-view.md](templates/main-view.md), [neutral-pass.md](templates/neutral-pass.md), [mood.md](templates/mood.md), with the words that failed and stay out, and [relight.md](templates/relight.md). Each one's "Filling it" says what each slot takes.
+## Endpoint
 
-## Endpoints
-
-Read from the sources named, never from memory.
-
-**Qwen-Image,** the main view from a description. Source: qwen-image-workflows' `endpoints/qwen-image-fal-text-to-image.endpoint.json`, with its rules in `prompt-skills/qwen-image-text.md`.
-- `model`: `fal-ai/qwen-image`.
-- **Fields:** `prompt`, required; `negative_prompt`, left out.
-- **Inputs:** none.
-- **Settings:**
-  - `image_size`, one of the source's choices; send `{"width": 1664, "height": 928}`, 16:9, or `{"width": 928, "height": 1664}` for a tall place;
-  - the source's fixed arguments: `num_inference_steps` 50, `guidance_scale` 4.0, `acceleration` `"none"`, `num_images` 1, `output_format` `"png"`, `enable_safety_checker` true;
-  - `seed` only to repeat a result.
-- Qwen's `Ultra HD, 4K, cinematic composition` suffix is left out unless the look is filmic.
+**Seedream 5.5 edit on fal,** as the owner set for the location references on 2026-12-05: "run those in seedream 5.5". Source: [endpoints/seedream-5.5-edit.openapi.json](endpoints/seedream-5.5-edit.openapi.json).
+- `model`: `bytedance/seedream/v5.5/edit`.
+- `prompt`: required. The schema has no negative and no seed.
+- **Inputs:** `image_urls`, the one source image.
+- **Settings:** `image_size` `{"width": 1536, "height": 864}`; `num_images` 1; `output_format` `"png"`; `enable_safety_checker` true; `price_per_request` 0.03.
 - `returns`: `image`.
-
-**Qwen-Image Edit 2511,** the main view from references, the passes, moods, and relights. Source: qwen-image-workflows' `endpoints/qwen-image-fal-edit.endpoint.json`, with its rules in `prompt-skills/qwen-image-edit.md`.
-- `model`: `fal-ai/qwen-image-edit-2511`.
-- **Fields:** `prompt`, required; `negative_prompt`, left out.
-- **Inputs:** `image_urls`, a list of one to three images, at most three. A pass, a mood, and a relight send one image. A main view from references sends the most telling first, such as the user's drawing, then photographs, then a board frame for framing; with more than three, send those that matter most and say which were left out.
-- **Settings:**
-  - `image_size`: the shape of the image edited, `{"width": 1664, "height": 928}` for a 16:9 view;
-  - the fixed arguments: `num_inference_steps` 40, `guidance_scale` 4.0, `acceleration` `"none"`, `num_images` 1, `output_format` `"png"`, `enable_safety_checker` true.
-- `returns`: `image`.
-
-## Style guide and brief artifacts
-
-- **A style guide's** `Style:` and `Lighting & presentation:` go word for word in each template's own style place, after the place and before `Constraints:`. They replace the main view's and the mood's style words. A neutral pass keeps its `Pass:` line, which is its job, not a style, and its constraints say to take only shapes and edges from the guide.
-- **Liked images of the place in the brief** are sent as references, named by what they are, such as "the lighthouse room's main view". A liked main view and its passes are the place's reference for every other skill.
 
 ## The spec
 
-The mood, from the texture pass:
+The spec carries `purpose`: what the sheet is for. request-runner records it and shows it in the report, so later requests can find it as an input.
 
 ```json
 {"production": "nano", "skill": "location-reference",
- "endpoint": {"kind": "fal", "model": "fal-ai/qwen-image-edit-2511", "returns": "image",
-              "settings": {"image_size": {"width": 1664, "height": 928}, "num_inference_steps": 40,
-                           "guidance_scale": 4.0, "acceleration": "none", "num_images": 1,
+ "purpose": "Created as the location reference for the keeper's hall: its exterior and interior in one sheet.",
+ "endpoint": {"kind": "fal", "model": "bytedance/seedream/v5.5/edit", "returns": "image", "price_per_request": 0.03,
+              "settings": {"image_size": {"width": 1536, "height": 864}, "num_images": 1,
                            "output_format": "png", "enable_safety_checker": true}},
- "prompt": "<the mood template, filled>",
+ "prompt": "<the sheet template, filled>",
  "references": [
-  {"file": "location-reference/request_<UTC time>/output/it_<UTC time>/location-reference.png",
-   "role": "the lighthouse room's texture pass", "field": "image_urls"}]}
+  {"file": "interpret-artwork/request_2026-12-05T18-27-12Z/output/it_2026-12-05T18-27-45Z/interpret-artwork.png",
+   "role": "the house-style still of the dark valley", "field": "image_urls"}]}
 ```
-
-Each spec passes `request.py plan` with no warning about an unnamed reference before it is handed over.
