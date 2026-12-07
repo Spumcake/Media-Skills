@@ -1,6 +1,6 @@
 # Skill shape
 
-What every Spumcake-Skills skill holds. Its rules are in [prompt roles](prompt-roles.md), which opens with the basis every skill is built on; a skill points to them and never repeats them.
+What every Media-Skills skill holds. Its rules are in [prompt roles](prompt-roles.md), which opens with the basis every skill is built on; a skill points to them and never repeats them.
 
 ## How a skill is asked
 

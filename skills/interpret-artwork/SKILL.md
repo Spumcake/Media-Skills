@@ -5,7 +5,7 @@ description: Read one liked artwork, such as a concept painting or a drawing, an
 
 # Interpret an artwork
 
-A concept painting is not meticulously prompted; much is left to interpretation, such as props and exact staging. What it settles is what matters: its mood, its light and colour, and its staging. This skill reads those from the artwork itself and writes them as a prompt template. It leaves out how the artwork was made, such as brush strokes and texture, so a rendering can be put into the template and the same picture made in any look. The owner set the skill on 2026-12-05, quoted in full in Spumcake-Skills' v0.1 plan, and renamed it from interpret-painting "to expand into other uses".
+A concept painting is not meticulously prompted; much is left to interpretation, such as props and exact staging. What it settles is what matters: its mood, its light and colour, and its staging. This skill reads those from the artwork itself and writes them as a prompt template. It leaves out how the artwork was made, such as brush strokes and texture, so a rendering can be put into the template and the same picture made in any look. The owner set the skill on 2026-12-05, quoted in full in Media-Skills' v0.1 plan, and renamed it from interpret-painting "to expand into other uses".
 
 A good interpretation, filled with any rendering, gives back the artwork's moment, mood, light, colour, and staging. A failed one copies the artwork's medium, invents detail the artwork leaves loose, or loses the mood into a list of objects.
 

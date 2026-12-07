@@ -1,6 +1,6 @@
-# Spumcake-Skills
+# Media-Skills
 
-Spumcake-Skills is a collection of skills that Claude uses to write prompts for generative endpoints, from [Spumcake](https://spumcake.tv), an AI-native entertainment and technology company. Each skill turns one request, and the material that comes with it, into a prompt ready to send: a character's reference sheet, a location, a board frame, a piece of footage, a sound. Spumcake-Skills writes the prompt, and request-runner sends it.
+Media-Skills is a collection of skills that Claude uses to write prompts for generative endpoints, from [Spumcake](https://spumcake.tv), an AI-native entertainment and technology company. Each skill turns one request, and the material that comes with it, into a prompt ready to send: a character's reference sheet, a location, a board frame, a piece of footage, a sound. Media-Skills writes the prompt, and request-runner sends it.
 
 - **One skill, one task.** The skill's name is its task.
 - **A skill writes prompts; it never sends them.** Sending, retrying, and recording belong to request-runner.
@@ -35,7 +35,7 @@ A result you like goes into the series' brief. Later requests send it as an inpu
 
 ## Documents
 
-- [The overview](docs/overview.md): what Spumcake-Skills is and where it is going.
+- [The overview](docs/overview.md): what Media-Skills is and where it is going.
 - [Skill shape](docs/skill-shape.md): what every skill holds, and the request it hands to request-runner.
 - [Prompt roles](docs/prompt-roles.md): the rules every skill shares.
 
@@ -49,4 +49,4 @@ ln -s "$PWD/skills/character-reference" ~/.claude/skills/character-reference
 
 ## Licence
 
-Spumcake-Skills is licensed under the [Apache License 2.0](LICENSE).
+Media-Skills is licensed under the [Apache License 2.0](LICENSE).

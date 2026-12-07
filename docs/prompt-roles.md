@@ -1,6 +1,6 @@
 # Prompt roles
 
-The rules every Spumcake-Skills skill shares. A skill points here instead of repeating them, and [the skill shape](skill-shape.md) says what each skill holds. A rule the owner set carries its date and, where they were recorded, their words. A rule a later answer replaced is listed under [Replaced rules](#replaced-rules) and never followed.
+The rules every Media-Skills skill shares. A skill points here instead of repeating them, and [the skill shape](skill-shape.md) says what each skill holds. A rule the owner set carries its date and, where they were recorded, their words. A rule a later answer replaced is listed under [Replaced rules](#replaced-rules) and never followed.
 
 A skill writes a prompt and its spec; it never sends, retries, or records. **Retrying is request-runner's:** a retry changes one thing and keeps the seed, as request-runner's overview says.
 
@@ -128,7 +128,7 @@ A skill sends each liked artifact the request needs from the series' brief as a 
 - **Image-prompt words:** `skills/prompt-image/SKILL.md`, lines 14–24, the owner's words at 19, 20, and 24.
 - **Filling the fields:** spumcake-host's `skills/write-prompt/SKILL.md`, "Fill the fields" and "Curate".
 - **References:** `skills/prompt-image/SKILL.md:19`; qwen-image-workflows' `prompt-skills/qwen-image-edit.md:15–16`; `skills/build-line-up/SKILL.md:74`; MiniMax H3's alignment line in minimax-h3-workflows' `prompt-skills/minimax-h3-fal-video.md`.
-- **Rejected results:** the owner's words of 2026-11-26 in old `skills/project-requests/SKILL.md:52`, at Spumcake-Skills commit `b789b53`, which also holds the wider wording: an image edited over, and anything made from it; the owner's character reference guide, line 38, kept with the set-aside spumcake-originals checkout; the skills audit of 2026-12-05.
+- **Rejected results:** the owner's words of 2026-11-26 in old `skills/project-requests/SKILL.md:52`, at Media-Skills commit `b789b53`, which also holds the wider wording: an image edited over, and anything made from it; the owner's character reference guide, line 38, kept with the set-aside spumcake-originals checkout; the skills audit of 2026-12-05.
 - **Staging:** `skills/generate-concept-artwork/SKILL.md:30–40` and `:59–75`; `skills/generate-keyframe/SKILL.md:80–82`.
 - **Style guides, artifacts, and the replaced sound rule:** the owner's answers in the skills audit of 2026-12-05; `skills/generate-sound/SKILL.md:8`.
 - **Minors:** media-team's `AGENTS.md`, "Boundaries".
