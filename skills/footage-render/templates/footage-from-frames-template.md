@@ -2,7 +2,7 @@
 
 MiniMax H3, image-to-video: `minimax/h3/image-to-video`. The start frame in `image_url`, role `the start frame`; for a camera move, the end frame in `end_image_url`, role `the end frame`; a cue track, when there is one, in `target_audio_url`.
 
-The prompt is the prompt engine's motion prompt, laid out in H3's syntax: the starting read, who or what drives the action, the beats in order, the acting, secondary movement, the camera, what stays stable, and a concrete ending, then the sound. It describes what changes and nothing the start frame shows.
+The prompt follows H3's syntax: the starting read, who or what drives the action, the beats in order, the acting, secondary movement, the camera, what stays stable, and a concrete ending, then the sound. It describes what changes and nothing the start frame shows.
 
 ## Prompt
 
@@ -11,7 +11,7 @@ The alignment line exactly as its source gives it, a blank line, then the three 
 ```text
 {{alignment}}
 
-integrated_multimodal_description: [Shot 1] {{design}} The footage opens exactly on the start frame. {{continuing}}{{action}} {{acting}} {{secondary}} {{camera}} {{stable}} {{ending}}{{final}}{{shots}}
+integrated_multimodal_description: [Shot 1] {{brief}} The footage opens exactly on the start frame. {{continuing}}{{action}} {{acting}} {{secondary}} {{camera}} {{stable}} {{ending}}{{final}}{{shots}}
 
 overall_soundscape: {{sounds}}
 
@@ -38,7 +38,7 @@ From minimax-h3-workflows' `prompt-skills/minimax-h3-fal-video.md`, "The alignme
 
 ## Filling it
 
-- `{{design}}`: the design, word for word. With none, the medium's words for video, such as [2D animation's](../../../docs/styles/medium/2d-animation.md#on-video).
+- `{{brief}}`: the design, word for word. With none, the medium's words for video, such as [2D animation's](../../../docs/styles/2d-animation.md#on-video).
 - `{{continuing}}`: for a continuation only, the incoming state from the previous footage's handoff: `The start frame is the last frame of the footage before this one: {{handoff}}, and that motion carries on at the same pace. `
 - `{{action}}`: who or what drives the action, then the beats in the order they happen: which part moves first, its path and speed, anticipation, contact and reaction, and follow-through. One or two actions for each five seconds. Time an event in the prose, such as `as the keeper reaches the landing`, never as a range, which H3's rules forbid. Staging follows the [staging rules](../../../docs/rules.md#staging).
 - `{{acting}}`: where visible, distinct work for the eyes, brows, torso, hands, and feet, and the expression with its strength. Spoken words only when the user gives them, verbatim: `(S1), a man in his sixties with a low, rough voice, says <d>[English] Mind the step.</d>`.

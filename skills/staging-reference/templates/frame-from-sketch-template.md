@@ -8,14 +8,38 @@ Title, in the reply only: `{{KIND}}: {{shot_name}}, from the owner's sketch`
 
 ```text
 {{a_kind}}: one shot, {{moment}}, a single panel in line, redrawn from {{sketch}}.
-Shot: {{sketch}} is the structure: its composition kept exactly, every figure in the same place, at the same size, in the same pose, facing the same way, with the same framing and horizon.
-Staging: {{who_is_who}}
-Acting: {{expression}}
+
+**Shot**
+
+{{sketch}} is the structure: its composition kept exactly, every figure in the same place, at the same size, in the same pose, facing the same way, with the same framing and horizon.
+
+**Staging**
+
+{{who_is_who}}
+
+**Acting**
+
+{{expression}}
+
+**Marks**
+
 {{marks}}
+
+**Medium**
+
 {{line}}
-{{design}}
-References: {{sketch}} gives the composition; {{their_refs}} {{give}} who each figure is, their build, face, and costume, never their colour or finish, and never move, add, or remove anything {{sketch}} shows{{place_take}}.
-Constraints: Change only how it is drawn, and add nothing {{sketch}} does not have. No text, captions, numbers, or borders.{{guide_rule}} Laid over {{sketch}}, every figure matches it.
+
+**Brief**
+
+{{brief}}
+
+**References**
+
+{{sketch}} gives the composition; {{their_refs}} {{give}} who each figure is, their build, face, and costume, never their colour or finish, and never move, add, or remove anything {{sketch}} shows{{place_take}}.
+
+**Constraints**
+
+Change only how it is drawn, and add nothing {{sketch}} does not have. No text, captions, numbers, or borders.{{guide_rule}} Laid over {{sketch}}, every figure matches it.
 ```
 
 ## Filling it
@@ -26,7 +50,7 @@ Never describe what the sketch shows: it carries the composition, and the refere
 - `{{sketch}}`: the sketch's role, such as `the owner's sketch`.
 - `{{who_is_who}}`: which figure is which character, by its place in the frame, such as `The figure on the stair is the keeper.`; never what the figure looks like.
 - `{{expression}}`: each character's panel by its label in double quotes, when an expression sheet is sent; otherwise `As the sketch draws it.`
-- `{{marks}}`: for a storyboard frame, `Marks: its arrows, redrawn as clean storyboard marks.`; for an animatic frame, `Marks: none; its arrows, grey tones, and storyboard marks are left out.`
+- `{{marks}}`: for a storyboard frame, `Its arrows, redrawn as clean storyboard marks.`; for an animatic frame, `None; its arrows, grey tones, and storyboard marks are left out.`
 - `{{their_refs}}`, `{{give}}`: each character reference's role, joined with commas and "and", and `gives` or `give`.
 - `{{place_take}}`: when the place is sent, `; {{place}} gives {{touched}}, drawn as light grey outlines where {{sketch}} puts them`; otherwise empty.
-- `{{line}}`, `{{design}}`, `{{guide_rule}}`: as [the frame template](storyboard-frame-template.md).
+- `{{line}}`, `{{brief}}`, `{{guide_rule}}`: as [the frame template](storyboard-frame-template.md).

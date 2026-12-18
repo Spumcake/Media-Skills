@@ -24,7 +24,7 @@ Fill [the reference-sheet template](templates/reference-sheet-template.md). Use 
 
 ### Make the animatic turnaround
 
-Fill [the turnaround template](templates/turnaround-template.md) for five neutral views. Send the character's concept painting first and the animatic expression sheet second; the turnaround takes its line from those references. Use the image-edit model and settings in [the model configuration](../character-model-sheet/models.json).
+Fill [the turnaround template](templates/turnaround-template.md) for five neutral views. Send the character's concept painting first and the animatic expression sheet second; the turnaround takes its line from those references. Send it to the endpoint below, as the turnaround's line under Endpoint says.
 
 ### Append poses and expressions
 
@@ -42,12 +42,12 @@ Save the combined image with a `stitch.json` listing each source path and the pu
 
 ## Styles
 
-- **Design:** The film reference uses the series' style guide's `Style:` section in `{{design}}`. The animatic turnaround takes its design from the concept painting.
-- **Medium:** The film reference uses [CG](../../docs/styles/medium/cg.md#the-block) in `{{medium}}` and the close-up words in `{{surface}}`; another finished medium may be used when the request or brief names one. The turnaround uses [sketch](../../docs/styles/medium/sketch.md#matching-a-sheet-already-drawn). Append sheets keep the reference's look.
+- **Design:** The film reference uses the series' style guide's `Style:` section in `{{brief}}`. The animatic turnaround takes its design from the concept painting.
+- **Medium:** The film reference uses [feature CG](../../docs/styles/feature-cg.md#the-block) in `{{medium}}` and the close-up words in `{{surface}}`; another finished medium may be used when the request or brief names one. The turnaround uses [sketch](../../docs/styles/sketch.md#matching-a-sheet-already-drawn). Append sheets keep the reference's look.
 
 ## Endpoint
 
-**Seedream 5.5 edit on fal** for references with an image input. Source: [the saved endpoint schema](endpoints/seedream-5.5-edit.openapi.json).
+**Seedream 5.5 edit on fal** for references with an image input. Source: [the saved endpoint schema](../../docs/endpoints/seedream-5.5-edit.openapi.json).
 
 - `model`: `bytedance/seedream/v5.5/edit`.
 - `prompt`: required; no negative or seed field.
@@ -56,21 +56,11 @@ Save the combined image with a `stitch.json` listing each source path and the pu
 - **Price:** `price_per_request` 0.03.
 - `returns`: `image`.
 
-A character described only in words uses `bytedance/seedream/v5.5/text-to-image` with the same settings. The turnaround uses the image-edit model and settings in [the model configuration](../character-model-sheet/models.json), not Seedream.
+A character described only in words uses `bytedance/seedream/v5.5/text-to-image` with the same settings. The turnaround uses GPT Image 2.6 Sunburst's edit endpoint on fal, `openai/gpt-image-2.6/sunburst/edit`, as [its schema](../../docs/endpoints/gpt-image-2.6-sunburst-edit.openapi.json) describes, with its template's settings, not Seedream.
 
 ## Return
 
-Return one spec per generated sheet, in plan order, with its filled template, exact input paths, and a descriptive role for each input. For append mode, return the stitched file and its `stitch.json` after the user approves both sheets.
-
-```json
-{"production": "nano", "skill": "character-reference",
- "made_with": {"skills": ["character-reference"], "templates": ["character-reference/templates/reference-sheet-template.md"], "design": "the series' style guide", "medium": "CG"},
- "endpoint": {"kind": "fal", "model": "bytedance/seedream/v5.5/edit", "returns": "image", "price_per_request": 0.03,
-              "settings": {"image_size": {"width": 1536, "height": 864}, "num_images": 1,
-                           "output_format": "png", "enable_safety_checker": true}},
- "prompt": "<the reference-sheet template, filled>",
- "references": [{"file": "<source image path>", "role": "<what the image is>", "field": "image_urls"}]}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) per generated sheet, in plan order, with its filled template, exact input paths, and a descriptive role for each input. For append mode, return the stitched file and its `stitch.json` after the user approves both sheets.
 
 ## Check
 

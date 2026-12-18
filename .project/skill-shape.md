@@ -1,6 +1,6 @@
 # Skill shape
 
-Use this structure to write short, direct instructions for an agent. Keep task decisions in the skill, prompt wording in templates, shared rules in `docs/rules.md`, and reusable looks in `docs/styles/`.
+Use this structure to write short, direct instructions for an agent. Keep task decisions in the skill, prompt wording in templates, shared rules in `docs/rules.md`, reusable mediums in `docs/styles/`, reusable scenes in `docs/scenes/`, and endpoint schemas in `docs/endpoints/`.
 
 ## Folder and name
 
@@ -31,28 +31,17 @@ Use the user's words as given. Name each reference by what it is. Add only detai
 
 ## Use styles and briefs
 
-Image and footage prompts use two reusable parts:
+Image and footage prompts keep four parts distinct:
 
-- **Design:** the shapes, proportions, and colours of things.
-- **Medium:** how the image is drawn or rendered, including its finish and how light behaves.
+- **Scene brief:** the specific moment or purpose the image should carry, taken from the user's request or approved story material.
+- **Design:** the shapes, proportions, and colours of things: the series' style guide or an approved reference.
+- **Medium:** how materials are drawn or rendered.
+- **Camera:** how the image is captured, such as its lens, film, focus, and exposure.
 
-Keep each in `docs/styles/` and link to the exact file and section. Voice, sound-effects, and music skills do not use visual design or medium unless the user asks for a sound's style in words.
+Templates name and place these parts. Keep mediums in `docs/styles/` and link to the exact file and section. Voice, sound-effects, and music skills do not use visual design or medium unless the user asks for a sound's style in words.
 
-The series brief is `codename_<name>/brief_premise.md` in spumcake-originals. Read it before preparing a series request. It contains the series' design and approved story details and artifacts.
+The series brief is `codename_<name>/brief_premise.md` in spumcake-originals. Read it before preparing a series request. It holds the approved story details and artifacts; the series' style guide is often beside it, in `context/style-guide.md`.
 
 ## Return a spec
 
-A skill that prepares a request returns a spec as JSON outside any repository. The prompt is exactly what will be sent. The spec records the skill, templates, endpoint, settings, references and their roles, and visual design and medium when used.
-
-```json
-{"production": "nano", "skill": "character-reference",
- "made_with": {"skills": ["character-reference"], "templates": ["character-reference/templates/reference-sheet-template.md"],
-               "design": "the series' style guide", "medium": "CG"},
- "endpoint": {"kind": "fal", "model": "bytedance/seedream/v5.5/edit", "returns": "image", "price_per_request": 0.03,
-              "settings": {"image_size": {"width": 1536, "height": 864}, "num_images": 1,
-                           "output_format": "png", "enable_safety_checker": true}},
- "prompt": "<the prompt exactly as it will be sent>",
- "references": [{"file": "<image path>", "role": "<what the image is>", "field": "image_urls"}]}
-```
-
-request-runner checks a spec with `request.py plan` before it is handed over. A send waits for the user's approval; the skill does not send, retry, or record requests.
+A skill that prepares a request returns a spec, as [the rules](../docs/rules.md#return-a-spec) say.

@@ -41,7 +41,7 @@ Fill [the sheet-plan template](templates/sheet-plan-template.md) and [the colour
 
 ### Which approach, and why
 
-Use film sheets for references that will guide finished frames: they keep the base reference's look. Use animatic sheets when storyboards need expressions and poses drawn from the concept painting in [sketch](../../docs/styles/medium/sketch.md). Animatic expression panels show the performance for a specific camera; make a separate panel when a shot needs a different eyeline or view. Animatic pose sheets have six distinct full-body drawings from different angles, with no repeated action and no props or setting. The turnaround belongs to [character-reference](../character-reference/SKILL.md).
+Use film sheets for references that will guide finished frames: they keep the base reference's look. Use animatic sheets when storyboards need expressions and poses drawn from the concept painting in [sketch](../../docs/styles/sketch.md). Animatic expression panels show the performance for a specific camera; make a separate panel when a shot needs a different eyeline or view. Animatic pose sheets have six distinct full-body drawings from different angles, with no repeated action and no props or setting. The turnaround belongs to [character-reference](../character-reference/SKILL.md).
 
 ### Filling the templates
 
@@ -49,28 +49,18 @@ Use [the expression-sheet template](templates/expression-sheet-template.md) and 
 
 ### Make and inspect each sheet
 
-Use an image-edit model so the subject stays tied to its references. Read [the model configuration](models.json) and the selected workflow's prompt skill for model limits. If a required model or skill is missing, say which and stop. If no model is named and several fit, ask. For a new model, make one sheet first; continue only after the user approves it.
+Use an image-edit model so the subject stays tied to its references. Use GPT Image 2.6 Sunburst's edit endpoint on fal, `openai/gpt-image-2.6/sunburst/edit`, as [its schema](../../docs/endpoints/gpt-image-2.6-sunburst-edit.openapi.json) describes, unless the request names another image-edit model. For another model, make one sheet first; continue only after the user approves it.
 
 Make one sheet per request. For film sheets, send the base reference first, then a variant sheet if needed, then a user-supplied style sheet last. For animatic sheets, send the concept painting first and, for a pose sheet, the animatic expression sheet after it. Show each result and report any drift, structural errors, repeated panels, or label errors. Check each colour label against the approved list; report a mismatch rather than trusting the image.
 
 ## Choose the look
 
 - **Design:** use no design words. Film sheets keep the base reference's design; animatic sheets take their design from the concept painting.
-- **Medium:** film sheets keep the base reference's look. Animatic sheets use [sketch](../../docs/styles/medium/sketch.md) and its page layout. A user-supplied style sheet applies only when the template allows it.
+- **Medium:** film sheets keep the base reference's look. Animatic sheets use [sketch](../../docs/styles/sketch.md) and its page layout. A user-supplied style sheet applies only when the template allows it.
 
 ## Return
 
-Return the approved sheet plan and colour list, then one spec per sheet in plan order. Each spec names its template, endpoint, settings, and exact reference paths and roles. Include the inspection result with each sheet. Add only sheets the user keeps to the brief, with approved colour values. A paid request waits for the user's approval of its plan and cost.
-
-```json
-{"production": "nano", "skill": "character-model-sheet",
- "made_with": {"skills": ["character-model-sheet"], "templates": ["character-model-sheet/templates/expression-sheet-template.md"], "design": "the series' style guide, through the base reference", "medium": "CG, through the base reference"},
- "endpoint": {"kind": "fal", "model": "openai/gpt-image-2.6/sunburst/edit", "returns": "image",
-              "settings": {"image_size": {"width": 1536, "height": 864}, "quality": "high",
-                           "num_images": 1, "output_format": "png", "enable_safety_checker": true}},
- "prompt": "<the expression-sheet template, filled>",
- "references": [{"file": "<base reference path>", "role": "<character>'s character reference sheet", "field": "image_urls"}]}
-```
+Return the approved sheet plan and colour list, then one [spec](../../docs/rules.md#return-a-spec) per sheet in plan order. Each spec names its template, endpoint, settings, and exact reference paths and roles. Include the inspection result with each sheet. Add only sheets the user keeps to the brief, with approved colour values. A paid request waits for the user's approval of its plan and cost.
 
 ## Check
 

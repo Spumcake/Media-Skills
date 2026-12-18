@@ -19,7 +19,7 @@ Make one request for the place using [the flythrough template](templates/flythro
 
 ## Endpoint
 
-**MiniMax H3 Max reference-to-video on fal.** Source: [the saved endpoint schema](endpoints/minimax-h3-max-fal-reference-to-video.openapi.json).
+**MiniMax H3 Max reference-to-video on fal.** Source: [the saved endpoint schema](../../docs/endpoints/minimax-h3-max-fal-reference-to-video.openapi.json).
 
 - `model`: `minimax/h3-max/reference-to-video`.
 - `prompt`: required; no negative field.
@@ -30,18 +30,7 @@ Make one request for the place using [the flythrough template](templates/flythro
 
 ## Return
 
-Return one spec with the location reference under a role naming the place and a `purpose` stating that the video covers its exterior and interior for reference frames. request-runner sends it only after the user approves the plan.
-
-```json
-{"production": "nano", "skill": "location-flythrough",
- "made_with": {"skills": ["location-flythrough"], "templates": ["location-flythrough/templates/flythrough-template.md"], "design": "the series' style guide, through the location reference sheet", "medium": "CG, through the location reference sheet"},
- "purpose": "Continuous exterior-to-interior flythrough of <place> for selecting reference frames.",
- "endpoint": {"kind": "fal", "model": "minimax/h3-max/reference-to-video", "returns": "video", "price_per_minute": 4.8,
-              "settings": {"duration": 15, "resolution": "768P", "aspect_ratio": "16:9", "prompt_expansion_mode": "disabled",
-                           "enable_safety_checker": true, "sync_mode": false}},
- "prompt": "<the flythrough template, filled>",
- "references": [{"file": "<location reference path>", "role": "<place>'s location reference sheet", "field": "reference_image_urls"}]}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) with the location reference under a role naming the place and a `purpose` stating that the video covers its exterior and interior for reference frames. request-runner sends it only after the user approves the plan.
 
 ## Check
 

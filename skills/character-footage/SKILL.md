@@ -22,12 +22,12 @@ Every prompt follows [the shared rules](../../docs/rules.md).
 
 ## Styles
 
-- **Design:** Put the series' style guide's `Style:` section in `{{design}}` for the start frame.
-- **Medium:** Put [CG](../../docs/styles/medium/cg.md#the-block), or another finished medium named by the request or brief, in `{{medium}}`. The clip keeps the start frame's look.
+- **Design:** Put the series' style guide's `Style:` section in `{{brief}}` for the start frame.
+- **Medium:** Put [feature CG](../../docs/styles/feature-cg.md#the-block), or another finished medium named by the request or brief, in `{{medium}}`. The clip keeps the start frame's look.
 
 ## Endpoint
 
-**MiniMax H3 Max reference-to-video on fal.** Source: [the saved endpoint schema](endpoints/minimax-h3-max-fal-reference-to-video.openapi.json).
+**MiniMax H3 Max reference-to-video on fal.** Source: [the saved endpoint schema](../../docs/endpoints/minimax-h3-max-fal-reference-to-video.openapi.json).
 
 - `model`: `minimax/h3-max/reference-to-video`.
 - `prompt`: required; no negative field.
@@ -38,7 +38,7 @@ Every prompt follows [the shared rules](../../docs/rules.md).
 
 ## Return
 
-Return one spec with the test-footage template, the start frame and character sheet in the fields above, and a `purpose` that says what the clip is for. request-runner sends it only after the user approves the plan.
+Return one [spec](../../docs/rules.md#return-a-spec) with the test-footage template, the start frame and character sheet in the fields above, and a `purpose` that says what the clip is for. request-runner sends it only after the user approves the plan.
 
 ## Check
 

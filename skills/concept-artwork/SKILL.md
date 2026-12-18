@@ -32,13 +32,13 @@ Ideation comes before references and staging. For ideation and staging, state ea
 
 ## Styles and references
 
-Concept artwork uses [painting](../../docs/styles/medium/painting.md) and no design words. Do not add the series' genre or style line. A liked character study, place painting, or prop sheet may be attached by its role. A liked ideation painting goes into the brief for reference skills to use later.
+Concept artwork uses [painting](../../docs/styles/painting.md) and no design words. Do not add the series' genre or style line. A liked character study, place painting, or prop sheet may be attached by its role. A liked ideation painting goes into the brief for reference skills to use later.
 
 ## Endpoints
 
 ### GPT Image 2.6 Sunburst on fal
 
-Use text-to-image for ideation and edit for place paintings, character studies, and staging. Sources: [text-to-image schema](endpoints/gpt-image-2.6-sunburst-text-to-image.openapi.json) and [edit schema](endpoints/gpt-image-2.6-sunburst-edit.openapi.json).
+Use text-to-image for ideation and edit for place paintings, character studies, and staging. Sources: [text-to-image schema](../../docs/endpoints/gpt-image-2.6-sunburst-text-to-image.openapi.json) and [edit schema](../../docs/endpoints/gpt-image-2.6-sunburst-edit.openapi.json).
 
 - **Text-to-image:** `model` `openai/gpt-image-2.6/sunburst/text-to-image`; `prompt` required; no references or negative field.
 - **Edit:** `model` `openai/gpt-image-2.6/sunburst/edit`; `prompt` required; `image_urls` required, up to 16, in the order described above; no negative field.
@@ -47,7 +47,7 @@ Use text-to-image for ideation and edit for place paintings, character studies, 
 
 ### Seedream 5.5 on fal
 
-Use for ideation only, with [the Seedream ideation template](templates/ideation-seedream-template.md). Source: [text-to-image schema](endpoints/seedream-5.5-text-to-image.openapi.json).
+Use for ideation only, with [the Seedream ideation template](templates/ideation-seedream-template.md). Source: [text-to-image schema](../../docs/endpoints/seedream-5.5-text-to-image.openapi.json).
 
 - `model`: `bytedance/seedream/v5.5/text-to-image`.
 - `prompt`: required; no references, negative field, or seed.
@@ -57,19 +57,7 @@ Use for ideation only, with [the Seedream ideation template](templates/ideation-
 
 ## Return
 
-Return one spec per image, using its template and the endpoint for that request. For an edit, include references in the specified order. request-runner sends each request only after the user approves the plan.
-
-```json
-{"production": "nano", "skill": "concept-artwork",
- "made_with": {"skills": ["concept-artwork"], "templates": ["concept-artwork/templates/staging-template.md"], "design": "none", "medium": "painting"},
- "endpoint": {"kind": "fal", "model": "openai/gpt-image-2.6/sunburst/edit", "returns": "image",
-              "settings": {"image_size": {"width": 1536, "height": 864}, "quality": "high",
-                           "num_images": 1, "output_format": "png", "enable_safety_checker": true}},
- "prompt": "<the staging template, filled>",
- "references": [
-  {"file": "<place painting path>", "role": "the concept painting of <place>", "field": "image_urls"},
-  {"file": "<character study path>", "role": "<character>'s character study", "field": "image_urls"}]}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) per image, using its template and the endpoint for that request. For an edit, include references in the specified order. request-runner sends each request only after the user approves the plan.
 
 ## Check
 

@@ -1,6 +1,6 @@
 # Sketch
 
-A story artist's animatic drawing: half-inked line whose weight varies a little, for a character's animatic sheets. As the owner set on 2026-11-12, these models shade by habit, so the line, and no fills or shading, is asked for outright.
+A story artist's animatic drawing: half-inked line whose weight varies a little, for a character's animatic sheets. These models shade by habit, so the line, and no fills or shading, is asked for outright.
 
 ## The words
 

@@ -1,22 +1,55 @@
 # Interpretation
 
-What the agent writes from one piece of visual media: a prompt with two open slots, `{{design}}` and `{{medium}}`, which a design and a medium fill later. It is not tied to any endpoint until they and a task's skill take it.
+What the agent writes from one piece of visual media: a prompt with three open slots, `{{brief}}`, `{{medium}}`, and `{{camera}}`, which a design, a medium, and a camera fill later. It is not tied to any endpoint until they and a task's skill take it.
 
 Title, in the reply only: `INTERPRETATION: {{source}}`
 
 ## Prompt
 
 ```text
-Moment: {{moment}}
-Staging: {{staging}}
-Light: {{light}}
-Shadow: {{shadow}}
-Atmosphere: {{atmosphere}}
-Colour: {{colour}}
-Mood: {{mood}}
-{{design}}
+**Moment**
+
+{{moment}}
+
+**Staging**
+
+{{staging}}
+
+**Light**
+
+{{light}}
+
+**Shadow**
+
+{{shadow}}
+
+**Atmosphere**
+
+{{atmosphere}}
+
+**Colour**
+
+{{colour}}
+
+**Mood**
+
+{{mood}}
+
+**Brief**
+
+{{brief}}
+
+**Medium**
+
 {{medium}}
-Constraints: No text, no lettering, no logos, and no borders.
+
+**Camera**
+
+{{camera}}
+
+**Constraints**
+
+No text, no lettering, no logos, and no borders.
 ```
 
 ## Filling it
@@ -30,10 +63,10 @@ Every slot is read from the source, at the source's own precision, in visual des
 - `{{atmosphere}}`: fog, haze, snow, or rain; how far one can see, and how the distance fades: `Diagonal blowing snow fills the doorway and thickens outside; the hillside fades to pale blue-grey within a short distance.`
 - `{{colour}}`: the palette as named hues, its saturation, warm against cool, and which layer is brightest and which darkest: `A limited palette of cold blue-white and deep slate blue, low in saturation; the only warm colours are the ember's small orange and the muted dark red of the dress. The background is the brightest layer, the middle ground mid-dark, the foreground darkest.`
 - `{{mood}}`: what the picture makes one feel, written as what shows it: `Grief and quiet resolve: her head bowed over the ember, the figure's slow bend towards her, the stillness of both, the cold pressing in at the door, and the one small warmth held between them.`
-- `{{design}}` and `{{medium}}`: left as slots. A design fills `{{design}}` with how shapes are designed. A medium fills `{{medium}}` with how it is drawn or rendered, its finish, how light behaves in it, and its lens; never which light is where, the palette, or where the camera stands, which this interpretation holds. With none given, each slot is left empty.
+- `{{brief}}`, `{{medium}}`, and `{{camera}}`: left as slots. A design fills `{{brief}}` with how shapes are designed. A medium fills `{{medium}}` with how it is drawn or rendered, its finish, and how light behaves in it, and [camera](../../../docs/styles/camera.md) fills `{{camera}}` with its lens; never which light is where, the palette, or where the camera stands, which this interpretation holds. With none given, each slot is left empty.
 
 ## Words that stay out
 
-- **The source's mechanics:** brush, stroke, texture, edge quality, paint, gouache, painterly, flat, detailed, rendered, illustration, lens, or any medium or finish. They belong to `{{medium}}`.
+- **The source's mechanics:** brush, stroke, texture, edge quality, paint, gouache, painterly, flat, detailed, rendered, illustration, lens, or any medium or finish. They belong to `{{medium}}` and `{{camera}}`.
 - **What the source does not show,** such as a prop's exact design or a face's features it leaves loose.
 - **A name** of a brand, studio, film, IP, or artist, as [the rules](../../../docs/rules.md#filling-the-fields) says.

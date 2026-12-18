@@ -8,11 +8,26 @@ Title, in the reply only: `LINE VERSION: {{image}}`
 
 ```text
 Line version: {{image}} redrawn as line art, one image of the same shape.
-Subject: {{what_stays}}, exactly as {{image}} has it. {{keep}}
+
+**Subject**
+
+{{what_stays}}, exactly as {{image}} has it. {{keep}}
+
+**Medium**
+
 {{line}}{{pen}}
-{{design}}
-References: {{image}} gives everything kept, where it is.
-Constraints: Change only how it is drawn, and add nothing. No text, captions, numbers, or borders{{labels}}.{{guide_rule}} Laid over {{image}}, every kept line matches it.
+
+**Brief**
+
+{{brief}}
+
+**References**
+
+{{image}} gives everything kept, where it is.
+
+**Constraints**
+
+Change only how it is drawn, and add nothing. No text, captions, numbers, or borders{{labels}}.{{guide_rule}} Laid over {{image}}, every kept line matches it.
 ```
 
 ## Its uses
@@ -30,4 +45,4 @@ Constraints: Change only how it is drawn, and add nothing. No text, captions, nu
 - `{{left_out}}`: the place's other parts, by name, so the model drops them, such as `the table, the stool, and the shelves`; names only, never their look.
 - `{{place_kept}}`: `, and, of the place, only {{touched}}, as light grey outlines`, or `, and nothing of the place`.
 - `{{labels}}`: `, except its labels` for a sheet whose panels carry them; otherwise empty.
-- `{{line}}`, `{{design}}`, `{{guide_rule}}`: as [the frame template](storyboard-frame-template.md), with the ink from `{{ink}}` above.
+- `{{line}}`, `{{brief}}`, `{{guide_rule}}`: as [the frame template](storyboard-frame-template.md), with the ink from `{{ink}}` above.

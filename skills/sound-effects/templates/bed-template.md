@@ -1,6 +1,6 @@
 # Bed
 
-Seed Audio 1.0: `bytedance/seed-audio-1.0`. No references unless the user asks. From old `generate-sound`'s template, which made a scene's effects and music together; the owner made them separate tasks on 2026-12-05, so the music is taken out.
+Seed Audio 1.0: `bytedance/seed-audio-1.0`. No references unless the user asks. It holds no music: effects and music are separate tasks.
 
 ## Prompt
 

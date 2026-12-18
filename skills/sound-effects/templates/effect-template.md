@@ -1,6 +1,6 @@
 # Effect
 
-Seed Audio 1.0: `bytedance/seed-audio-1.0`. No references unless the user asks. From spumcake-host's `create-sound`.
+Seed Audio 1.0: `bytedance/seed-audio-1.0`. No references unless the user asks.
 
 ## Prompt
 

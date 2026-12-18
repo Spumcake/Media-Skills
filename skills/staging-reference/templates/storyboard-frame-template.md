@@ -8,20 +8,47 @@ Title, in the reply only: `{{KIND}}: {{shot_name}}, {{moment}}`
 
 ```text
 {{a_kind}}: one shot, {{moment}}, a single panel in line.
-Shot: {{framing}}.
-Staging: {{who}} in {{place}}. {{placement}} {{size}}
-Acting: {{expression}}{{changes}}
-Composition: {{depth}} {{place_line}}{{continuity}}
+
+**Shot**
+
+{{framing}}.
+
+**Staging**
+
+{{who}} in {{place}}. {{placement}} {{size}}
+
+**Acting**
+
+{{expression}}{{changes}}
+
+**Composition**
+
+{{depth}} {{place_line}}{{continuity}}
+
+**Marks**
+
 {{marks}}
+
+**Medium**
+
 {{line}}{{shadow}}
-{{design}}
-References: {{place}} gives the place{{place_take}}; {{their_refs}} {{give}} {{who}}'s build, face, and costume, never colour or finish{{lod_take}}.
-Constraints: Only this moment, as it is seen, and nothing before or after it. No one the shot does not name. No text, captions, numbers, or borders.{{guide_rule}} Every character on model, where the staging puts them, readable at a glance.
+
+**Brief**
+
+{{brief}}
+
+**References**
+
+{{place}} gives the place{{place_take}}; {{their_refs}} {{give}} {{who}}'s build, face, and costume, never colour or finish{{lod_take}}.
+
+**Constraints**
+
+Only this moment, as it is seen, and nothing before or after it. No one the shot does not name. No text, captions, numbers, or borders.{{guide_rule}} Every character on model, where the staging puts them, readable at a glance.
 ```
 
 ## Filling it
 
-The frame describes only its image, as the prompt engine set for a frame: the moment it shows, with the body already in that state, never the action that leads to it or follows it.
+The frame describes only its image: the moment it shows, with the body already in that state, never the action that leads to it or follows it.
 
 - `{{KIND}}`, `{{a_kind}}`: `STORYBOARD FRAME` and `A storyboard frame`, or `ANIMATIC FRAME` and `An animatic frame`.
 - `{{moment}}`: `its first moment`, or, for an end frame, `its last moment, after the camera's move`.
@@ -34,12 +61,12 @@ The frame describes only its image, as the prompt engine set for a frame: the mo
 - `{{changes}}`: only what differs from the references, such as a prop in a hand; usually empty.
 - `{{depth}}`: what is in the foreground, middle ground, and background, and any room the action or the next shot needs, such as `The stair runs from the lower left to the upper right; empty space above him for the climb.`
 - `{{place_line}}`: with a view, `From {{place}}, draw only {{touched}}, each as a simple light grey outline floating on the white page, and nothing else of it.`, where `{{touched}}` names, by part, only what the characters touch or look at; with a layout drawing, `The layout kept exactly as it is.`
-- `{{continuity}}`: for a frame that cuts with another, what carries across the cut, as the Studio Animation Director package records it: screen direction, eyeline, which hand holds a prop and where, and the body's phase, such as ` He faces the right of the frame, as he did in the frame before; the lamp in his left hand, the hand on the right of the frame.` Otherwise empty.
-- `{{marks}}`: for a storyboard frame, `Marks: a thin curved arrow along his path, and {{camera_arrow}}, drawn as storyboard marks on top of the picture, not as objects in the scene.`, where `{{camera_arrow}}` is the camera's move, such as `a broad arrow along the top edge for a pan to the right`, or `no camera arrow` for a still shot; for an animatic frame, `Marks: none.`
+- `{{continuity}}`: for a frame that cuts with another, what carries across the cut: screen direction, eyeline, which hand holds a prop and where, and the body's phase, such as ` He faces the right of the frame, as he did in the frame before; the lamp in his left hand, the hand on the right of the frame.` Otherwise empty.
+- `{{marks}}`: for a storyboard frame, `A thin curved arrow along his path, and {{camera_arrow}}, drawn as storyboard marks on top of the picture, not as objects in the scene.`, where `{{camera_arrow}}` is the camera's move, such as `a broad arrow along the top edge for a pan to the right`, or `no camera arrow` for a still shot; for an animatic frame, `None.`
 - `{{shadow}}`: empty, or a shadow the scene casts that the moment needs, such as ` Only the doorway's shadow on him, as one flat, light grey shape.`
 - `{{their_refs}}`, `{{give}}`: each character reference's role, joined with commas and "and", such as `the keeper's front view and the keeper's side view`, and `gives` or `give`.
 - `{{place_take}}`: `, only for what the characters touch or look at` with a view; empty with a layout drawing. For an end frame, add `; the liked start frame gives the same place and characters, moved only as the camera and the action move them`.
 - `{{lod_take}}`: `; the keeper's level-of-detail sheet gives his size and detail` when it is sent; otherwise empty.
-- `{{line}}`: [linework's words](../../../docs/styles/medium/linework.md#the-words), in `dark grey-black`, on a plain white page.
-- `{{design}}`: the design's words, such as the series' style guide's, word for word; with none, empty.
-- `{{guide_rule}}`: with a design, [linework's words for taking one](../../../docs/styles/medium/linework.md#taking-a-design); with none, empty.
+- `{{line}}`: [linework's words](../../../docs/styles/linework.md#the-words), in `dark grey-black`, on a plain white page.
+- `{{brief}}`: the design's words, such as the series' style guide's, word for word; with none, empty.
+- `{{guide_rule}}`: with a design, [linework's words for taking one](../../../docs/styles/linework.md#taking-a-design); with none, empty.

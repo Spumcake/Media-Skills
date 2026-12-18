@@ -1,6 +1,6 @@
 # Music, a cue
 
-ACE-Step 1.5 on fal: `fal-ai/ace-step-1.5`. The style in `prompt`, at most 512 characters; the length, tempo, key, and metre in its settings, from the plan, and `lyrics` `[Instrumental]`. From spumcake-host's `create-music`, in ACE-Step's shape.
+ACE-Step 1.5 on fal: `fal-ai/ace-step-1.5`. The style in `prompt`, at most 512 characters; the length, tempo, key, and metre in its settings, from the plan, and `lyrics` `[Instrumental]`.
 
 ## Prompt
 

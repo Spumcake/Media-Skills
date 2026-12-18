@@ -6,7 +6,7 @@ Seed Audio 1.0: `bytedance/seed-audio-1.0`. One line, one take, voice only. No r
 
 ### Prompt
 
-Old `generate-voice`'s template, which made the take the owner kept on 2026-11-13, word for word:
+The template that made a take the owner kept, word for word:
 
 ```text
 Voice only, no sound effects and no music. {{voice}} {{non_verbal_before}}{{delivery}}: "{{line}}"{{non_verbal_after}}

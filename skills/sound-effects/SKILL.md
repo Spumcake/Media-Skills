@@ -31,7 +31,7 @@ Keep music and voices out. Limit each cue to three sound sources. Because the en
 
 ## Endpoint
 
-**Seed Audio 1.0.** Source: [the saved endpoint schema](endpoints/seed-audio-1.0.json).
+**Seed Audio 1.0.** Source: [the saved endpoint schema](../../docs/endpoints/seed-audio-1.0.json).
 
 - `model`: `bytedance/seed-audio-1.0`.
 - `prompt`: required, at most 2,048 characters; there is no negative field or length setting.
@@ -42,16 +42,7 @@ Keep music and voices out. Limit each cue to three sound sources. Because the en
 
 ## Return
 
-Return one spec using the selected template, with any requested reference recording bound by role. request-runner sends it only after the user approves the plan.
-
-```json
-{"production": "nano", "skill": "sound-effects",
- "made_with": {"skills": ["sound-effects"], "templates": ["sound-effects/templates/effect-template.md"]},
- "endpoint": {"kind": "fal", "model": "bytedance/seed-audio-1.0", "returns": "audio", "price_per_minute": 0.1875,
-              "settings": {"output_format": "wav", "sample_rate": 48000}},
- "prompt": "<the effect template, filled>",
- "references": []}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) using the selected template, with any requested reference recording bound by role. request-runner sends it only after the user approves the plan.
 
 ## Check
 

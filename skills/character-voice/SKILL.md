@@ -32,11 +32,9 @@ For every take, preserve the line's words, order, and punctuation. Leave out the
 
 Estimate duration at about 100 billed words per minute, including padding. At $0.1875 per minute, a 25-word line is about 15 seconds and $0.05. Give the user the estimate because the endpoint has no length setting.
 
-Breeze TTS 2 is non-commercial and may be used only for the unmonetized channel.
-
 ## Endpoint
 
-**Seed Audio 1.0.** Source: [the saved endpoint schema](endpoints/seed-audio-1.0.json).
+**Seed Audio 1.0.** Source: [the saved endpoint schema](../../docs/endpoints/seed-audio-1.0.json).
 
 - `model`: `bytedance/seed-audio-1.0`.
 - `prompt`: required, at most 2,048 characters; no negative field.
@@ -51,16 +49,7 @@ Use the character's approved voice description from the brief, word for word. A 
 
 ## Return
 
-Return one spec per take with the prompt exactly as sent. For a clone, attach the clip under `audio_urls` and name it in the prompt as `@Audio1, <speaker>'s voice clip`.
-
-```json
-{"production": "nano", "skill": "character-voice",
- "made_with": {"skills": ["character-voice"], "templates": ["character-voice/templates/described-character-template.md"]},
- "endpoint": {"kind": "fal", "model": "bytedance/seed-audio-1.0", "returns": "audio", "price_per_minute": 0.1875,
-              "settings": {"output_format": "wav", "sample_rate": 48000, "speed": 1.0, "pitch": 0}},
- "prompt": "<the speech template, filled>",
- "references": []}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) per take with the prompt exactly as sent. For a clone, attach the clip under `audio_urls` and name it in the prompt as `@Audio1, <speaker>'s voice clip`.
 
 ## Check
 

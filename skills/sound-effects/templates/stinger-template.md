@@ -1,6 +1,6 @@
 # Stinger
 
-Seed Audio 1.0: `bytedance/seed-audio-1.0`. No references unless the user asks. From spumcake-host's `create-sound`. A stinger here is a sound with no melody; a musical sting is the music skill's.
+Seed Audio 1.0: `bytedance/seed-audio-1.0`. No references unless the user asks. A stinger here is a sound with no melody; a musical sting is the music skill's.
 
 ## Prompt
 

@@ -32,7 +32,7 @@ Fill the selected template and follow `ace-step-workflows`'s `prompt-skills/ace-
 
 ## Endpoint
 
-**ACE-Step 1.5 on fal.** Source: [the saved endpoint schema](endpoints/ace-step-1.5.json).
+**ACE-Step 1.5 on fal.** Source: [the saved endpoint schema](../../docs/endpoints/ace-step-1.5.json).
 
 - `model`: `fal-ai/ace-step-1.5`.
 - **Text:** `prompt`, required, at most 512 characters; `lyrics`, at most 4,096 characters, listed in the spec's `texts`. Leave out `lm_negative_prompt`.
@@ -48,18 +48,7 @@ Do not add visual design or medium. If the user asks for a sound's style in word
 
 ## Return
 
-Return one spec with the selected template in `prompt`, lyrics in the `lyrics` setting when applicable, and `texts: ["lyrics"]` when lyrics are sent.
-
-```json
-{"production": "nano", "skill": "music-render",
- "made_with": {"skills": ["music-render"], "templates": ["music-render/templates/music-theme-template.md"]},
- "endpoint": {"kind": "fal", "model": "fal-ai/ace-step-1.5", "returns": "audio", "price_per_minute": 0.018,
-              "settings": {"lyrics": "[Instrumental]", "duration": 30, "bpm": 72, "key_scale": "D Major",
-                           "time_signature": "4", "thinking": false, "num_outputs": 1}},
- "prompt": "<the theme template, filled>",
- "references": [],
- "texts": ["lyrics"]}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) with the selected template in `prompt`, lyrics in the `lyrics` setting when applicable, and `texts: ["lyrics"]` when lyrics are sent.
 
 ## Check
 

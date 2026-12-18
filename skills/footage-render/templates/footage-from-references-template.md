@@ -2,7 +2,7 @@
 
 MiniMax H3 Max, reference-to-video: `minimax/h3-max/reference-to-video`. The references define who and what is in the footage; an optional start frame in `image_url` opens it, an optional end frame in `end_image_url` ends it, and an optional cue track in `target_audio_url` times it.
 
-The prompt is the prompt engine's motion prompt, as in [the footage template](footage-from-frames-template.md), with this route's measured timing: ranges, cues, and enough references.
+The prompt is written as [the footage template](footage-from-frames-template.md)'s is, with this route's measured timing: ranges, cues, and enough references.
 
 ## Prompt
 
@@ -11,10 +11,12 @@ H3 Max has no fixed layout. Its one fixed syntax counts each reference: its sour
 ```text
 {{introductions}} {{opening}} {{keep}} {{motion}} {{ranges}} {{camera}} {{ending}}{{final}}{{sounds}}
 
-{{design}}
+**Brief**
+
+{{brief}}
 ```
 
-With no design, `{{design}}` is `Keep the look of {{a reference}}.`
+With no design, `{{brief}}` is `Keep the look of {{a reference}}.`
 
 ## Filling it
 
@@ -27,11 +29,11 @@ With no design, `{{design}}` is `Keep the look of {{a reference}}.`
 - `{{ending}}`: the ending composition; with an end frame, `The footage ends exactly on the end frame.`
 - `{{final}}`: for a final render only, ` Each frame crisp, with no motion blur and no smear.`
 - `{{sounds}}`: H3 Max makes the footage's sound too, so ` Its sound is `, then the ambience and the sounds of the action, as [the footage template](footage-from-frames-template.md)'s `{{sounds}}` takes them, and ` with no music.` unless the user asks for a score.
-- `{{design}}`: the design, word for word.
+- `{{brief}}`: the design, word for word.
 
 ## The references
 
-The references define each character on this route, so send enough: the character at the shot's key poses and expressions, with turnaround views. As the user set on 2026-11-15, two standing front views of a character were not enough. All references together are at most 12 files.
+The references define each character on this route, so send enough: the character at the shot's key poses and expressions, with turnaround views. Two standing front views of a character were not enough. All references together are at most 12 files.
 
 ## The cue track
 

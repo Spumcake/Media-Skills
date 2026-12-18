@@ -1,6 +1,6 @@
 # Music, a song
 
-ACE-Step 1.5 on fal: `fal-ai/ace-step-1.5`. The style in `prompt`, at most 512 characters; the lyrics in `lyrics`, listed in the spec's `texts`; the length, tempo, key, and metre in its settings, from the plan, and `vocal_language` for the lyrics' language. From spumcake-host's `create-music`, in ACE-Step's shape.
+ACE-Step 1.5 on fal: `fal-ai/ace-step-1.5`. The style in `prompt`, at most 512 characters; the lyrics in `lyrics`, listed in the spec's `texts`; the length, tempo, key, and metre in its settings, from the plan, and `vocal_language` for the lyrics' language.
 
 ## Prompt
 

@@ -1,7 +1,7 @@
 # Turnaround template
 
 ---
-aspect_ratio: "16:9"
+image_size: {"width": 1536, "height": 864}
 quality: high
 ---
 ## Prompt
@@ -10,4 +10,4 @@ Draw an animatic turnaround of {{name}}, {{kind}}, {{sketch_match}}. Five full-b
 
 ## Filling it
 
-- `{{sketch_match}}`: [sketch's words for matching the expression sheet](../../../docs/styles/medium/sketch.md#matching-a-sheet-already-drawn).
+- `{{sketch_match}}`: [sketch's words for matching the expression sheet](../../../docs/styles/sketch.md#matching-a-sheet-already-drawn).

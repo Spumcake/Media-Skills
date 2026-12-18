@@ -32,12 +32,12 @@ Save the stitch with a `stitch.json` that records each frame's exact path, what 
 
 ## Styles
 
-- **Design:** Put the series' style guide's `Style:` section in `{{design}}`. Do not substitute a design from the brief or request.
-- **Medium:** Put [CG](../../docs/styles/medium/cg.md#the-block), or another finished medium named by the request or brief, in `{{medium}}`. A stitched reference keeps its source frames unchanged.
+- **Design:** Put the series' style guide's `Style:` section in `{{brief}}`. Do not substitute a design from the brief or request.
+- **Medium:** Put [feature CG](../../docs/styles/feature-cg.md#the-block), or another finished medium named by the request or brief, in `{{medium}}`. A stitched reference keeps its source frames unchanged.
 
 ## Endpoint
 
-**Seedream 5.5 edit on fal.** Source: [the saved endpoint schema](endpoints/seedream-5.5-edit.openapi.json).
+**Seedream 5.5 edit on fal.** Source: [the saved endpoint schema](../../docs/endpoints/seedream-5.5-edit.openapi.json).
 
 - `model`: `bytedance/seedream/v5.5/edit`.
 - `prompt`: required; no negative or seed field.
@@ -48,18 +48,7 @@ Save the stitch with a `stitch.json` that records each frame's exact path, what 
 
 ## Return
 
-Return one spec with the source image under its descriptive role and a `purpose` naming the place and the reference it creates.
-
-```json
-{"production": "nano", "skill": "location-reference",
- "made_with": {"skills": ["location-reference"], "templates": ["location-reference/templates/location-sheet-template.md"], "design": "the series' style guide", "medium": "CG"},
- "purpose": "Location reference for <place>, showing its interior and exterior.",
- "endpoint": {"kind": "fal", "model": "bytedance/seedream/v5.5/edit", "returns": "image", "price_per_request": 0.03,
-              "settings": {"image_size": {"width": 1536, "height": 864}, "num_images": 1,
-                           "output_format": "png", "enable_safety_checker": true}},
- "prompt": "<the location-sheet template, filled>",
- "references": [{"file": "<source image path>", "role": "<what the source image is>", "field": "image_urls"}]}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) with the source image under its descriptive role and a `purpose` naming the place and the reference it creates.
 
 ## Check
 

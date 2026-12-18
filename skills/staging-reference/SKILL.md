@@ -30,7 +30,7 @@ Choose from [the line-version template](templates/line-version-template.md) for 
 
 ## Styles
 
-Use [linework](../../docs/styles/medium/linework.md) for every frame. Put the requested design, if any, in `{{design}}` where the template specifies. Keep line art unshaded. A storyboard frame may use arrows; an animatic frame has none.
+Use [linework](../../docs/styles/linework.md) for every frame. Put the requested design, if any, in `{{brief}}` where the template specifies. Keep line art unshaded. A storyboard frame may use arrows; an animatic frame has none.
 
 ## Endpoint
 
@@ -45,20 +45,7 @@ Read model facts from `qwen-image-workflows/endpoints/qwen-image-fal-edit.endpoi
 
 ## Return
 
-Return one spec per frame, with the template, design, medium `linework`, and references in the order above.
-
-```json
-{"production": "nano", "skill": "staging-reference",
- "made_with": {"skills": ["staging-reference"], "templates": ["staging-reference/templates/storyboard-frame-template.md"], "design": "none", "medium": "linework"},
- "endpoint": {"kind": "fal", "model": "fal-ai/qwen-image-edit-2511", "returns": "image",
-              "settings": {"image_size": {"width": 1664, "height": 928}, "num_inference_steps": 40,
-                           "guidance_scale": 4.0, "acceleration": "none", "num_images": 1,
-                           "output_format": "png", "enable_safety_checker": true}},
- "prompt": "<the storyboard-frame template, filled>",
- "references": [
-  {"file": "<place reference path>", "role": "<place>'s location reference", "field": "image_urls"},
-  {"file": "<character reference path>", "role": "<character>'s front view", "field": "image_urls"}]}
-```
+Return one [spec](../../docs/rules.md#return-a-spec) per frame, with the template, design, medium `linework`, and references in the order above.
 
 ## Check
 
