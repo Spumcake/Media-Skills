@@ -14,7 +14,7 @@ Every prompt follows [the shared rules](../../docs/rules.md), including its stag
 - The subject's base reference: a character sheet from [character-reference](../character-reference/SKILL.md) for a character, or a sheet from [prop-reference](../prop-reference/SKILL.md) for another subject. Include the relevant variant sheet when needed. For an animal, use its animal sheet. If a three-quarter character view is needed but unavailable, use the front and close-up views and tell the user. If there is no base reference, make one first.
 - For animatic sheets, the character's concept painting, the film moments in story order, and the character's voice description when it affects performance.
 - The series brief for the subject's personality, signature expression, palette, and look.
-- The approved script, shot list, or request roll for the expressions and poses the film needs.
+- The approved script, direction, or tasks for the expressions and poses the film needs.
 - When relevant: a style sheet sent by the user, a storyboard frame and layout for a look panel, the project's lip-sync mouth set, and user-specified colour values.
 
 Use the brief to plan the sheets, never to describe the subject's style in a prompt. If a required reference or story input is missing, name it and stop.

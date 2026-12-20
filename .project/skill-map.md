@@ -10,7 +10,7 @@ This document shows which file owns each part of prompt work. A skill handles on
 - **`docs/styles/`:** reusable mediums and visual looks, including capture, film-era, animation, and material treatments. An image prompt also takes a design, how things are shaped: the series' style guide, kept beside its brief. `footage-reference` owns genre-specific scene direction, practical-light guidance, and cinematic staging.
 - **`docs/scenes/`:** reusable settings, such as a studio, with their light.
 - **The series brief:** approved story facts, designs, and results the user wants to keep. It connects work between tasks.
-- **Outside Media-Skills:** a request roll breaks a larger ask into tasks; request-runner sends each approved request and files its result.
+- **Outside Media-Skills:** spumcake-originals' plan-narrative, plan-direction, and plan-task turn a series' premise into story beats, shots, and tasks, each task carrying its request for a Media-Skills skill; request-runner sends each approved request and files its result.
 
 ## Follow the handoffs
 

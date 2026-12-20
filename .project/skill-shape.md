@@ -40,7 +40,7 @@ Image and footage prompts keep four parts distinct:
 
 Templates name and place these parts. Keep mediums in `docs/styles/` and link to the exact file and section. Voice, sound-effects, and music skills do not use visual design or medium unless the user asks for a sound's style in words.
 
-The series brief is `codename_<name>/brief_premise.md` in spumcake-originals. Read it before preparing a series request. It holds the approved story details and artifacts; the series' style guide is often beside it, in `context/style-guide.md`.
+The series brief is `codename_<name>/brief_premise.md` in spumcake-originals. Read it before preparing a series request. It holds the approved story details and artifacts; the series' style guide is beside it, in `brief_style.md`.
 
 ## Return a spec
 

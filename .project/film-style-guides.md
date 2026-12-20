@@ -1,6 +1,6 @@
 # Film style guides
 
-A film's style guide says how its world is designed: the shapes, proportions, and colours every image of the series shares. Each series keeps one beside its brief, such as `codename_<name>/context/style-guide.md` in spumcake-originals. Each prompt carries its `Style:` block in the design field named by its template. The medium, how materials are drawn or rendered, comes separately from `docs/styles/`.
+A film's style guide says how its world is designed: the shapes, proportions, and colours every image of the series shares. Each series keeps one beside its brief, such as `codename_<name>/brief_style.md` in spumcake-originals. Each prompt carries its `Style:` block in the design field named by its template. The medium, how materials are drawn or rendered, comes separately from `docs/styles/`.
 
 ## What it holds
 
