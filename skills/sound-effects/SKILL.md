@@ -14,6 +14,7 @@ Every prompt follows [the shared rules](../../docs/rules.md).
 - What should be heard, in the user's words.
 - The place, action, point of view, and length of the cue. For a bed, include the time of each event.
 - Any sounds the series must avoid, from the user or the brief.
+- When linked or beside the premise, read `brief_direction.md`, `brief_narrative.md`, `brief_editor.md`, the active scene plan (`scenes/<scene_id>.md`), and any named director guide (in spumcake-originals, `docs/director/<style>.md`) directly for ambience density, foley character, dynamic hush/silence rules, and sound cues—never analogue names.
 - A reference recording only when the user asks and has the right to use it.
 
 When the request leaves out the place or action, elaborate from the brief without changing what it establishes. If a required input is missing, say which and stop.

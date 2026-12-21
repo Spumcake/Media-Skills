@@ -1,9 +1,9 @@
 ---
-name: music-render
+name: music-generation
 description: Write one prompt for a theme, score cue, or song with lyrics. Use when a production needs music that fits a character, place, series, or scene. Not for sound effects, ambience, or spoken voice.
 ---
 
-# Music render
+# Music generation
 
 A theme gives a character, place, or series a melody to return to; a cue follows a scene's beats; a song carries its lyrics.
 
@@ -13,6 +13,7 @@ Every prompt follows [the shared rules](../../docs/rules.md).
 
 - The user's description of the music and the series' sound, using their words as given.
 - The requested length; for a cue, include the moments the music must meet.
+- When linked or beside the premise, read `brief_direction.md`, `brief_narrative.md`, `brief_editor.md`, the active scene plan (`scenes/<scene_id>.md`), and any named director guide (in spumcake-originals, `docs/director/<style>.md`) directly for music's role, restraint/absence rules, and dynamic drops—never analogue names.
 - For a song, lyrics supplied by the user. Do not write new lyrics without approval, and do not use lyrics the user does not have the right to use.
 - For a cue based on a theme, the approved theme description, tempo, and key from the brief.
 

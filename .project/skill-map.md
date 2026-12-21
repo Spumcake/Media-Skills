@@ -7,10 +7,10 @@ This document shows which file owns each part of prompt work. A skill handles on
 - **`skills/<task>/SKILL.md` and linked resources:** what the task is for, the inputs it needs, how to choose a template, task-specific guidance, any tool steps, and what to return.
 - **`skills/<task>/templates/`:** endpoint-specific prompts and instructions for filling their slots. A template contains only what is sent and what the agent needs to fill it.
 - **`docs/rules.md`:** prompt rules shared by all skills, including the difference between a scene brief and a visual design.
-- **`docs/styles/`:** reusable mediums and visual looks, including capture, film-era, animation, and material treatments. An image prompt also takes a design, how things are shaped: the series' style guide, kept beside its brief. `footage-reference` owns genre-specific scene direction, practical-light guidance, and cinematic staging.
+- **`docs/styles/`:** reusable mediums and visual looks, including capture, film-era, animation, and material treatments. An image prompt also takes a design, how things are shaped: the series' style guide, kept beside its brief. `scene-reference` owns genre-specific scene direction, practical-light guidance, and cinematic staging.
 - **`docs/scenes/`:** reusable settings, such as a studio, with their light.
 - **The series brief:** approved story facts, designs, and results the user wants to keep. It connects work between tasks.
-- **Outside Media-Skills:** spumcake-originals' plan-narrative, plan-direction, and plan-task turn a series' premise into story beats, shots, and tasks, each task carrying its request for a Media-Skills skill; request-runner sends each approved request and files its result.
+- **Outside Media-Skills:** spumcake-originals' plan-narrative, plan-direction, plan-edit, plan-scene, and execute-tasks turn a series' premise into story beats, direction, scene boundaries, per-scene plans, and live execution specs for Media-Skills skills; request-runner sends each approved request and files its result.
 
 ## Follow the handoffs
 
@@ -22,7 +22,7 @@ This document shows which file owns each part of prompt work. A skill handles on
 
 A production is a chain of tasks. For example, a character reference can inform a performance clip; selected frames can extend the reference; and those sheets can guide staging and footage. A location reference can inform a flythrough, whose chosen frames update the location reference.
 
-For a film shot, [footage-reference](../skills/footage-reference/SKILL.md) creates the approved still frames; [footage-render](../skills/footage-render/SKILL.md) turns those frames or visual references into footage. Keep still creation and video rendering in their respective skills.
+For a scene, [scene-reference](../skills/scene-reference/SKILL.md) creates the approved `scene-frames` (visual beat anchors or, when needed, locked start/end frames); [scene-generation](../skills/scene-generation/SKILL.md) prepares the scene generation prompt and spec from identity references and those `scene-frames`. Keep still creation and video generation in their respective skills.
 
 ## Keep the boundaries clear
 

@@ -14,6 +14,7 @@ Every prompt follows [the shared rules](../../docs/rules.md).
 - The line's cue id, speaker, and exact words from the user's script or request. Never invent or change a line.
 - The speaker's voice description from the series brief, or the user's description for a new voice.
 - Any delivery notes and any requested breath, laugh, or other voice sound before or after the line.
+- When linked or beside the premise, read `brief_direction.md`, `brief_narrative.md`, `brief_editor.md`, the active scene plan (`scenes/<scene_id>.md`), and any named director guide (in spumcake-originals, `docs/director/<style>.md`) directly for delivery temperament, overlap/silence rules, and dialogue policy (e.g., voiceover vs. dry close-miked vs. unscripted overlap)—never analogue names.
 - For a cloned voice, a clean clip of one speaker and the user's confirmation that the speaker consented.
 
 If a required input is missing, say which and stop. A clip may be used only for a requested voice clone; use it only with consent. Never imitate a named performer.

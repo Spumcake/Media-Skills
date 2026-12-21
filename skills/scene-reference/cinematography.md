@@ -15,7 +15,7 @@ Work these layers into the template's existing fields; do not replace its struct
 
 ## Seedream lens cues
 
-Use physical camera behavior to inform shot size, viewpoint, and lens; avoid vague “cinematic composition.” The footage-reference template's framing field carries shot size and viewpoint. A lens description belongs in the selected reusable camera option and remains word for word.
+Use physical camera behavior to inform shot size, viewpoint, and lens; avoid vague “cinematic composition.” The scene-reference template's framing field carries shot size and viewpoint. A lens description belongs in the selected reusable camera option and remains word for word.
 
 | Lens | Typical effect | Useful for |
 | --- | --- | --- |

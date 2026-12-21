@@ -84,7 +84,7 @@ Attach each approved artifact a request needs from the series brief, and name it
 
 ## Return a spec
 
-Return each request as a spec: JSON, written outside any repository. The prompt is exactly what will be sent. The spec records the skill, templates, endpoint, settings, references and their roles, and visual design and medium when used.
+Return each request as a spec: JSON written either outside any repository (for one-off requests) or in the series' `execution/<scene_id>/<task_id>/spec.json` with `"prompt_file": "prompt.md"` when orchestrated through `execute-tasks`. The prompt is exactly what will be sent. The spec records the skill, templates, endpoint, settings, references and their roles, and visual design and medium when used.
 
 ```json
 {"production": "nano", "skill": "character-reference",

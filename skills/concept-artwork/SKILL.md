@@ -12,7 +12,7 @@ Every prompt follows [the shared rules](../../docs/rules.md).
 ## Input
 
 - For ideation, the user's description of the moment, who is present, and what they do.
-- The series brief and its approved references.
+- The series brief and its approved references; when linked or beside the premise, also read `brief_direction.md` and any named director guide (in spumcake-originals, `docs/director/<style>.md`) directly for lighting, framing, and atmosphere rules—never analogue names.
 - For a place painting, one view of the empty place: a user-chosen flythrough frame, a frame listed in the location stitch, or a liked image in the brief.
 - For a character study, a whole-body front view of the character and a reference sheet for every carried prop.
 - For staging, the place's concept painting and each character's study or available character reference.
